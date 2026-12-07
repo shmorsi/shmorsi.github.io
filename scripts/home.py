@@ -33,6 +33,16 @@ RESUME = "resume/Sherif_Morsi_Resume.pdf"
 EMAIL = "shmorsi@outlook.com"
 PHONE = ("+14385966468", "+1 (438) 596-6468")
 
+RESEARCH_TITLES = {
+    "deep-portfolio-constructor": "Systematic Portfolio Construction",
+    "pension-lab": "Pension Asset-Liability Management",
+    "world-shock-lab": "Global Macro & Cross-Asset Research",
+    "tsfm": "Probabilistic Time-Series Forecasting",
+    "aurvane": "Aurvane — AI Governance",
+    "epicentre": "ÉPICENTRE — Portfolio Risk",
+    "quant-toolkit": "Institutional Portfolio Analytics"
+}
+
 # What the Earth shows behind each mission, in words, so the picture never claims more than it is.
 GLOBE = {
     "deep-portfolio-constructor": ("dpc", "The Earth turns to the United States: the study holds Kenneth French's 30 US industry portfolios."),
@@ -118,7 +128,7 @@ def mission(P: dict, pid: str, page: str, i: int) -> str:
           <div class="wrap mission-in">
             <div class="m-copy" data-reveal>
               <p class="m-tag">Mission {e(p["number"])}<span>{e(p["kicker"])}</span></p>
-              <h3><a href="{e(page)}">{e(p["title"])}</a></h3>
+              <h3><a href="{e(page)}">{e(RESEARCH_TITLES.get(pid, p["title"]))}</a></h3>
               {bind(P, pid, "purpose", "p", "m-purpose")}
               <div class="m-head">
                 {bind(P, pid, f"stats.{key}.display", "p", "m-fig")}
@@ -143,7 +153,7 @@ def extra_mission(x: dict, i: int) -> str:
           <div class="wrap mission-in">
             <div class="m-copy" data-reveal>
               <p class="m-tag">Mission {e(x["number"])}<span>{e(x["kicker"])}</span><em class="new">New</em></p>
-              <h3><a href="{e(first)}"{first_ext}>{e(x["title"])}</a></h3>
+              <h3><a href="{e(first)}"{first_ext}>{e(RESEARCH_TITLES.get(x["id"], x["title"]))}</a></h3>
               <p class="m-purpose">{e(x["purpose"])}</p>
               <div class="m-head">
                 <p class="m-fig">{e(x["headline"]["display"])}</p>
@@ -161,8 +171,8 @@ def extra_mission(x: dict, i: int) -> str:
 def hud(P: dict, order: list[str], more: list[dict]) -> str:
     """The webcast strip along the foot of the screen: the mission in view, the camera's place, and the page as a timeline."""
     nodes = [("#top", "Launch", "Sherif Morsi", "Launch")]
-    nodes += [(f"#p-{pid}", P[pid]["number"], P[pid]["title"], f"Mission {P[pid]['number']}") for pid in order]
-    nodes += [(f"#p-{x['id']}", x["number"], x["title"], f"Mission {x['number']}") for x in more]
+    nodes += [(f"#p-{pid}", P[pid]["number"], RESEARCH_TITLES.get(pid, P[pid]["title"]), f"Mission {P[pid]['number']}") for pid in order]
+    nodes += [(f"#p-{x['id']}", x["number"], RESEARCH_TITLES.get(x["id"], x["title"]), f"Mission {x['number']}") for x in more]
     nodes += [("#experience", "Log", "Flight log", "Experience"), ("#contact", "Contact", "Let's talk", "Contact")]
     items = "".join(f'<li><a href="{h}" data-node data-code="{e(code)}" data-name="{e(name)}"><i></i><span>{e(short)}</span></a></li>'
                     for h, short, name, code in nodes)
@@ -200,9 +210,9 @@ def page(DATA: dict, P: dict, order: list[str], links: dict) -> str:
     missions = "".join(mission(P, pid, links[pid], i) for i, pid in enumerate(order)) + "".join(extra_mission(x, len(order) + j) for j, x in enumerate(more))
     stats = "".join(f'<li data-reveal>{bind(P, pid, f"stats.{k}.display", "b", "count")}<span>{e(label)}</span></li>' for pid, k, label in STATS)
     rules = "".join(f'<li data-reveal><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in RULES)
-    nav = [("Missions", "#work"), ("Approach", "#approach"), ("Flight log", "#experience"), ("Contact", "#contact")]
+    nav = [("Research", "research.html"), ("Approach", "#approach"), ("Flight log", "#experience"), ("Contact", "#contact")]
     navhtml = "".join(f'<a href="{h}">{t}</a>' for t, h in nav)
-    title = "Sherif Morsi, AI for long-term investing"
+    title = "Sherif Morsi | Institutional Investment Research"
     return f"""<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -271,17 +281,17 @@ def page(DATA: dict, P: dict, order: list[str], links: dict) -> str:
   <main id="main">
     <section class="hero" id="top" data-scene="horizon" aria-labelledby="hero-title">
       <div class="wrap hero-in">
-        <p class="status" data-reveal><span class="dot" aria-hidden="true"></span>Open to internships from January 2027</p>
+        <p class="status" data-reveal><span class="dot" aria-hidden="true"></span>Incoming National Bank AI Developer Intern</p>
         <h1 id="hero-title" data-split>Sherif Morsi</h1>
         <p class="lede" data-reveal>{e(tagline)}</p>
-        <p class="meta" data-reveal>Third-year Computer Science at Concordia University, Montréal. Looking for a 4 to 16 month internship from January 2027 with a pension fund, asset manager or AI team, anywhere in Canada.</p>
+        <p class="meta" data-reveal>Third-year Computer Science at Concordia University, Montréal. Seeking a 4- or 8-month institutional investment internship for Fall 2027 or Winter 2028.</p>
         <div class="actions" data-reveal>
           <a class="btn btn-solid" href="{RESUME}" download>Download resume</a>
-          <a class="btn" href="#work">See the missions</a>
+          <a class="btn" href="research.html">Explore research</a>
         </div>
       </div>
       <div class="wrap hero-foot">
-        <p class="countdown" data-countdown="2027-01-01T00:00:00-05:00"><span class="cd-label">Available in</span><span class="cd-time" data-cd-time>January 2027</span></p>
+        <p class="countdown" data-countdown="2027-09-01T00:00:00-04:00"><span class="cd-label">Next internship</span><span class="cd-time" data-cd-time>Fall 2027</span></p>
         <p class="grab-hint" aria-hidden="true">Drag the Earth to turn it</p>
         <p class="scroll-cue" aria-hidden="true">Scroll</p>
       </div>
@@ -313,6 +323,15 @@ def page(DATA: dict, P: dict, order: list[str], links: dict) -> str:
       <div class="wrap">
         <h2 id="experience-title" data-reveal>Flight log</h2>
         <ol class="log">
+          <li data-reveal>
+            <p class="when">Starting Jan 2027<span>Montréal</span></p>
+            <div>
+              <h3>Incoming AI Developer Intern<span>National Bank Direct Brokerage</span></h3>
+              <ul>
+                <li>Selected to contribute to AI agents, user interfaces, databases and secure API integrations for a self-directed investing platform.</li>
+              </ul>
+            </div>
+          </li>
           <li data-reveal>
             <p class="when">Aug to Sep 2026<span>Cairo</span></p>
             <div>
@@ -350,9 +369,9 @@ def page(DATA: dict, P: dict, order: list[str], links: dict) -> str:
 
     <section class="section contact" id="contact" data-scene="home" aria-labelledby="contact-title">
       <div class="wrap">
-        <p class="kicker" data-reveal data-countdown="2027-01-01T00:00:00-05:00">Next launch: January 2027<span class="cd-time" data-cd-time></span></p>
+        <p class="kicker" data-reveal data-countdown="2027-09-01T00:00:00-04:00">Target next term: Fall 2027<span class="cd-time" data-cd-time></span></p>
         <h2 id="contact-title" data-reveal>Let's talk</h2>
-        <p class="contact-lede" data-reveal>Available for 4, 8, 12 or 16 months, anywhere in Canada. The fastest way to reach me is email.</p>
+        <p class="contact-lede" data-reveal>Seeking 4- or 8-month internships for Fall 2027 or Winter 2028. The fastest way to reach me is email.</p>
         <p class="mail" data-reveal><a href="mailto:{EMAIL}">{EMAIL}</a><button class="copy" type="button" data-copy="{EMAIL}">Copy</button></p>
         <div class="actions" data-reveal>
           <a class="btn btn-solid" href="{RESUME}" download>Download resume</a>
