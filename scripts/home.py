@@ -33,16 +33,6 @@ RESUME = "resume/Sherif_Morsi_Resume.pdf"
 EMAIL = "shmorsi@outlook.com"
 PHONE = ("+14385966468", "+1 (438) 596-6468")
 
-RESEARCH_TITLES = {
-    "deep-portfolio-constructor": "Systematic Portfolio Construction",
-    "pension-lab": "Pension Asset-Liability Management",
-    "world-shock-lab": "Global Macro & Cross-Asset Research",
-    "tsfm": "Probabilistic Time-Series Forecasting",
-    "aurvane": "Aurvane — AI Governance",
-    "epicentre": "ÉPICENTRE — Portfolio Risk",
-    "quant-toolkit": "Institutional Portfolio Analytics"
-}
-
 # What the Earth shows behind each mission, in words, so the picture never claims more than it is.
 GLOBE = {
     "deep-portfolio-constructor": ("dpc", "The Earth turns to the United States: the study holds Kenneth French's 30 US industry portfolios."),
@@ -128,7 +118,7 @@ def mission(P: dict, pid: str, page: str, i: int) -> str:
           <div class="wrap mission-in">
             <div class="m-copy" data-reveal>
               <p class="m-tag">Mission {e(p["number"])}<span>{e(p["kicker"])}</span></p>
-              <h3><a href="{e(page)}">{e(RESEARCH_TITLES.get(pid, p["title"]))}</a></h3>
+              <h3><a href="{e(page)}">{e(p["title"])}</a></h3>
               {bind(P, pid, "purpose", "p", "m-purpose")}
               <div class="m-head">
                 {bind(P, pid, f"stats.{key}.display", "p", "m-fig")}
@@ -152,8 +142,8 @@ def extra_mission(x: dict, i: int) -> str:
         <article class="mission{" is-flip" if i % 2 else ""}" id="p-{x["id"]}" data-scene="{scene}">
           <div class="wrap mission-in">
             <div class="m-copy" data-reveal>
-              <p class="m-tag">Mission {e(x["number"])}<span>{e(x["kicker"])}</span><em class="new">New</em></p>
-              <h3><a href="{e(first)}"{first_ext}>{e(RESEARCH_TITLES.get(x["id"], x["title"]))}</a></h3>
+              <p class="m-tag">Mission {e(x["number"])}<span>{e(x["kicker"])}</span></p>
+              <h3><a href="{e(first)}"{first_ext}>{e(x["title"])}</a></h3>
               <p class="m-purpose">{e(x["purpose"])}</p>
               <div class="m-head">
                 <p class="m-fig">{e(x["headline"]["display"])}</p>
@@ -171,8 +161,8 @@ def extra_mission(x: dict, i: int) -> str:
 def hud(P: dict, order: list[str], more: list[dict]) -> str:
     """The webcast strip along the foot of the screen: the mission in view, the camera's place, and the page as a timeline."""
     nodes = [("#top", "Launch", "Sherif Morsi", "Launch")]
-    nodes += [(f"#p-{pid}", P[pid]["number"], RESEARCH_TITLES.get(pid, P[pid]["title"]), f"Mission {P[pid]['number']}") for pid in order]
-    nodes += [(f"#p-{x['id']}", x["number"], RESEARCH_TITLES.get(x["id"], x["title"]), f"Mission {x['number']}") for x in more]
+    nodes += [(f"#p-{pid}", P[pid]["number"], P[pid]["title"], f"Mission {P[pid]['number']}") for pid in order]
+    nodes += [(f"#p-{x['id']}", x["number"], x["title"], f"Mission {x['number']}") for x in more]
     nodes += [("#experience", "Log", "Flight log", "Experience"), ("#contact", "Contact", "Let's talk", "Contact")]
     items = "".join(f'<li><a href="{h}" data-node data-code="{e(code)}" data-name="{e(name)}"><i></i><span>{e(short)}</span></a></li>'
                     for h, short, name, code in nodes)
@@ -202,9 +192,9 @@ def page(DATA: dict, P: dict, order: list[str], links: dict) -> str:
     v = asset_version()
     tagline = DATA["tagline"]
     more = DATA.get("more", [])
-    count = len(DATA["groups"]) + len(more)
+    count = len(DATA["catalog"])
     words = {3: "Three", 4: "Four", 5: "Five", 6: "Six"}.get(count, str(count))
-    titles = ", ".join([g["title"] for g in DATA["groups"]] + [x["title"] for x in more])
+    titles = ", ".join([g["title"] for g in DATA["catalog"]])
     desc = (f"Sherif Morsi builds AI for long-term investing: portfolios, pensions, forecasts and AI agents, "
             f"scored on tests fixed in advance. Projects: {titles}.")
     missions = "".join(mission(P, pid, links[pid], i) for i, pid in enumerate(order)) + "".join(extra_mission(x, len(order) + j) for j, x in enumerate(more))
@@ -230,7 +220,7 @@ def page(DATA: dict, P: dict, order: list[str], links: dict) -> str:
   <meta property="og:locale" content="en_CA">
   <meta property="og:url" content="https://shmorsi.github.io/">
   <meta property="og:title" content="{title}">
-  <meta property="og:description" content="{e(tagline)} {words} projects, each with its own page and every figure traced to a result file.">
+  <meta property="og:description" content="{e(tagline)} {words} core projects, seven featured studies and every figure traced to a result file.">
   <meta property="og:image" content="https://shmorsi.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -303,11 +293,11 @@ def page(DATA: dict, P: dict, order: list[str], links: dict) -> str:
 
     <section class="missions" id="work" aria-labelledby="work-title">
       <div class="wrap missions-head" data-scene="rise">
-        <h2 id="work-title" data-reveal>Missions</h2>
-        <p data-reveal>{words} projects. One question about investing for decades, asked in three studies: grow the money, keep a pension promise funded, and measure the shocks that hit both. Then a forecasting model written from scratch, a lock that keeps AI agents inside signed limits, and a datathon build that shows investors what they really own.</p>
+        <h2 id="work-title" data-reveal>Research &amp; projects</h2>
+        <p data-reveal>Five core projects, seven featured studies and projects. Three studies share the Institutional Portfolio Research repository: systematic allocation, pension funding and institutional analytics. Global macro, probabilistic forecasting, portfolio risk intelligence and AI governance each have their own repository.</p>
       </div>{missions}
       <div class="wrap">
-        <p class="aside" data-reveal>Prefer the long way round? <a href="voyage.html">Every project as a chapter, with the charts to try</a>.</p>
+        <p class="aside" data-reveal>Prefer the long way round? <a href="voyage.html">Five interactive chapters, with the charts to try</a>.</p>
       </div>
     </section>
 

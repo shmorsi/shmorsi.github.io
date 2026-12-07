@@ -54,7 +54,7 @@ SIZES = [
     (1920, 950, "1080p desktop"),
     (2560, 1300, "large desktop"),
 ]
-OTHER_PAGES = ["", "projects/deep-portfolio-constructor.html", "projects/pension-lab.html",  # "" is the home page
+OTHER_PAGES = ["", "research.html", "projects/toolkit.html", "projects/deep-portfolio-constructor.html", "projects/pension-lab.html",  # "" is the home page
                "projects/world-shock-lab.html", "projects/tsfm.html", "aurvane/"]
 TOL = 2.0          # pixels of slack for rounding
 MIN_PICTURE = 0.17  # the picture keeps at least this share of the screen's height

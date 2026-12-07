@@ -206,14 +206,14 @@ def render(s: dict) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Quant and institutional toolkit · Sherif Morsi</title>
+  <title>Institutional Portfolio Analytics · Sherif Morsi</title>
   <meta name="description" content="{e(desc)}">
   <meta name="author" content="Sherif Morsi">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://shmorsi.github.io/projects/toolkit.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shmorsi.github.io/projects/toolkit.html">
-  <meta property="og:title" content="Quant and institutional toolkit · Sherif Morsi">
+  <meta property="og:title" content="Institutional Portfolio Analytics · Sherif Morsi">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:image" content="https://shmorsi.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -227,9 +227,9 @@ def render(s: dict) -> str:
   <header class="site-header"></header>
   <main id="main">
     <header class="cs-hero wrap">
-      <a class="text-link all-link" href="../#work">All projects</a>
-      <p class="label"><span class="num">05</span> Capital markets, risk and private markets · <span class="status">Tested toolkit</span></p>
-      <h1>Quant and institutional toolkit</h1>
+      <a class="text-link all-link" href="../research.html">All research</a>
+      <p class="label"><span class="num">07</span> Capital markets, risk and private markets · <span class="status">Tested toolkit</span></p>
+      <h1>Institutional Portfolio Analytics</h1>
       <p class="cs-purpose">{e(desc)}</p>
       <div class="actions">
         <a class="button button-solid" href="{GH}/deep-portfolio-constructor/tree/main/src/dpc" target="_blank" rel="noopener noreferrer">GitHub</a>

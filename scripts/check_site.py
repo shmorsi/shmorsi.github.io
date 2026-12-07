@@ -506,16 +506,27 @@ for path in sorted(ROOT.rglob("*.html")):
         if not ref.endswith(f'?v={_version}"'):
             errors.append(f"{path.relative_to(ROOT)} loads {ref.split(chr(34))[1]} without the current version stamp (run scripts/sync_chrome.py)")
 
-# Three projects; the first has three studies. Order, numbers (01.1, 01.2, 01.3, 02, 03) and groups follow scripts/groups.py.
+# Canonical names, study numbers, core projects and index must agree with scripts/groups.py.
 sys.path.insert(0, str(ROOT / "scripts"))
 import groups as _groups  # noqa: E402
 _expected = _groups.apply(json.loads(json.dumps(DATA)))
 if [p["id"] for p in DATA["projects"]] != [p["id"] for p in _expected["projects"]]:
     errors.append("data/projects.json is not in the order of scripts/groups.py (run python3 scripts/groups.py)")
 for project, want in zip(DATA["projects"], _expected["projects"]):
-    for key in ("number", "group", "study"):
+    for key in ("number", "group", "study", "title", "research_summary", "research_note"):
         if project.get(key) != want[key]:
             errors.append(f"{project['id']}.{key} must be {want[key]!r}, not {project.get(key)!r} (run python3 scripts/groups.py)")
+if DATA.get("catalog") != _expected["catalog"] or DATA.get("more") != _expected["more"]:
+    errors.append("canonical catalog or additional studies drifted (run scripts/groups.py)")
+_ids = [p["id"] for p in DATA["projects"] + DATA["more"]]
+_members = [pid for g in DATA["catalog"] for pid in g["projects"]]
+if len(_ids) != 7 or len(DATA["catalog"]) != 5 or sorted(_ids) != sorted(_members):
+    errors.append("catalog must contain five core projects and seven unique featured studies")
+if [p["number"] for p in DATA["projects"] + DATA["more"]] != [f"{i:02d}" for i in range(1, 8)]:
+    errors.append("study numbers must be 01–07 in display order")
+import build_research as _research
+if _research.render(DATA) != (ROOT / "research.html").read_text():
+    errors.append("research index is out of date (run scripts/build_research.py)")
 if DATA.get("groups") != _expected["groups"]:
     errors.append("data/projects.json groups do not match scripts/groups.py (run python3 scripts/groups.py)")
 
