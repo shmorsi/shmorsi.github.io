@@ -4,12 +4,12 @@
   "projects": [
     {
       "id": "deep-portfolio-constructor",
-      "number": "01.1",
+      "number": "01",
       "code": "DPC",
       "role": "featured",
       "badge": "1960 to 2026",
       "kicker": "Deep learning and long-term investing",
-      "title": "Deep Portfolio Constructor",
+      "title": "Systematic Portfolio Construction",
       "purpose": "A neural network that builds a long-only portfolio for long-term wealth, trained on the growth of wealth after every trading cost.",
       "proves": "Trained only on the growth of wealth, the network turned $1 in 1960 into $1,368, against $929 for the market: +0.58% a year, a gap the pre-registered test cannot tell from luck (t = 1.40).",
       "summary": "A transformer that allocates across Kenneth French's 30 US industries, trained in PyTorch on the growth of wealth itself through a differentiable simulator of buying, holding and paying to trade, walk-forward from 1960 and tested out of sample against the market and five classical long-only strategies.",
@@ -1192,7 +1192,9 @@
         }
       },
       "group": "investing",
-      "study": "Wealth study"
+      "study": "Systematic Portfolio Construction",
+      "research_summary": "Systematic allocation, long-only portfolio research, after-cost walk-forward testing and factor exposures.",
+      "research_note": "No statistically detectable advantage over the market in the primary test."
     },
     {
       "id": "pension-lab",
@@ -1200,7 +1202,7 @@
       "role": "featured",
       "badge": "Pre-registered",
       "kicker": "Pensions and long-term investing",
-      "title": "Pension Lab",
+      "title": "Pension Asset-Liability Management",
       "purpose": "What it costs to keep a pension promise funded for 20 years, and whether a policy learned by simulation does better than the rule plans use. In simulation it does; on real history it is not detectably different from that rule.",
       "summary": "A pension plan that is 90% funded has promised inflation-indexed payments for 60 years. Its liability is valued off the 10-year yield with expected inflation; its assets are stocks, 10-year bonds and bonds matched to the promise. Four standard policies (60/40, liability-driven, fully matched, a glide path) are compared with a policy trained in PyTorch through a differentiable simulator of the plan, on what the plan costs its sponsor over 20 years and how bad that gets.",
       "proves": "In 10,000 simulated futures the learned policy costs the sponsor $5.0 per $100 promised against $9.9 for a glide path, and $30.2 against $69.1 in the worst 5%: better by the pre-registered test. When yields never return to an average it is better than the glide path, and over 34 real 20-year periods it is not detectably different from it.",
@@ -2029,18 +2031,20 @@
       "why": "Most of the simulated saving came from patterns in the last twelve months that hold inside the runs of history the simulator replays. A plan cannot rely on them: real history, where every network had seen only the past, gave the same answer.",
       "stress": "The same rise in rates can hurt or help a pension plan, depending on why it happened.",
       "stressBand": "Both moves are inside their bands: the two channels are of similar size, so the net is small and these estimates do not settle its sign.",
-      "number": "01.2",
+      "number": "02",
       "group": "investing",
-      "study": "Pension Lab"
+      "study": "Pension Asset-Liability Management",
+      "research_summary": "Funding risk, inflation-indexed liabilities, dynamic policies and liability-driven investment.",
+      "research_note": "Simulation gains were not confirmed in historical testing."
     },
     {
       "id": "world-shock-lab",
-      "number": "01.3",
+      "number": "03",
       "code": "World Shock Lab",
       "role": "featured",
       "badge": "Live site",
       "kicker": "Macro shocks and machine learning",
-      "title": "World Shock Lab",
+      "title": "Global Macro & Cross-Asset Research",
       "summary": "Event studies of Federal Reserve, Bank of Canada, and OPEC surprises across global assets, with a pre-registered test of whether machine learning adds anything, and forecasts published before each decision, and a search over every Fed and Bank of Canada statement since 2000 that answers with citations.",
       "caveat": "Machine learning did not beat the linear model on the average move in either pre-registered study. Quantile boosting won only on 5% tail pinball loss. None of 80 regime tests survived false-discovery control.",
       "image": {
@@ -2530,17 +2534,19 @@
         "assets"
       ],
       "proves": "A 10 bp Fed surprise moves the TSX −1.10% on announcement day. The 90% band, −1.59 to −0.61, excludes zero.",
-      "group": "investing",
-      "study": "World Shock Lab"
+      "group": "macro",
+      "study": "Global Macro & Cross-Asset Research",
+      "research_summary": "Monetary policy and oil surprises, econometric identification and portfolio stress scenarios.",
+      "research_note": "53 markets; 11 of 13 published findings replicated."
     },
     {
       "id": "tsfm",
-      "number": "02",
+      "number": "04",
       "code": "TSFM",
       "role": "featured",
       "badge": "Test split",
       "kicker": "Deep learning",
-      "title": "Time-series foundation model",
+      "title": "Probabilistic Time-Series Forecasting",
       "summary": "A decoder-only transformer pretrained from scratch in PyTorch. On the test split, patch_s2, one seed, 97 configurations: CRPS 0.688× upstream AutoARIMA, 95% CI [0.624, 0.757], better. Validation CRPS was 0.605× Seasonal Naive.",
       "caveat": "patch_s2 on the test split, one seed, 97 configurations: CRPS 0.688× upstream AutoARIMA, 95% CI [0.624, 0.757], better. Its validation CRPS was 0.605× Seasonal Naive, 16 configurations, one seed. A smaller CPU model (833,440 parameters, 3 seeds, 97 configurations) was scored once on the test split: CRPS 1.109× Seasonal Naive, no detectable difference, and 1.217× AutoARIMA, worse.",
       "image": {
@@ -3323,16 +3329,18 @@
       "purposeSource": "tsfm-from-scratch DATA_CARD.md: the upstream pretraining corpus, described upstream as non-leaking, contained exact or rescaled copies of GIFT-Eval series, some inside the test windows. All 801 flagged series were removed.",
       "proves": "A transformer trained from scratch is better than upstream AutoARIMA on the frozen test: CRPS 0.688×, 95% CI [0.624, 0.757].",
       "group": "forecasting",
-      "study": "Time-Series Foundation Model"
+      "study": "Probabilistic Time-Series Forecasting",
+      "research_summary": "Foundation-model research, uncertainty evaluation and benchmark leakage auditing.",
+      "research_note": "Headline test uses one seed; general forecast accuracy is not investment alpha."
     },
     {
       "id": "aurvane",
-      "number": "03",
+      "number": "05",
       "code": "AURVANE",
       "role": "featured",
       "badge": "Worst-case agent",
       "kicker": "Agent trust",
-      "title": "Aurvane",
+      "title": "Aurvane — AI Governance & Risk Controls",
       "summary": "The trust layer for the agent economy. Each agent bot carries a signed mandate; every action passes four rules, helper bots only ever get narrower mandates, held actions wait for your Allow or Deny, and everything lands in a hash-chained log. Against a simulated agent that obeys every injected instruction, attacks that landed fell from 30 of 30 to 7 of 30. A red team of 12 smarter attacks: 8 contained, 2 capped by the budget, 2 get through, shown on purpose.",
       "purpose": "Every agent action, signed, bounded, visible. An agent may read anything, but untrusted text can never choose where money or data goes.",
       "proves": "Untrusted text cannot steer an agent's money or data. Against a simulated agent that obeys every injection, attacks that landed fell from 30 of 30 to 7 of 30, and money lost from 12,135 CAD to 135 CAD.",
@@ -3426,7 +3434,9 @@
         }
       },
       "group": "agents",
-      "study": "Aurvane"
+      "study": "Aurvane — AI Governance & Risk Controls",
+      "research_summary": "Signed mandates, bounded tool actions, human approval and adversarial tests.",
+      "research_note": "Simulated benchmark findings are distinct from real-model evaluations."
     }
   ],
   "tagline": "AI for long-term investing: portfolios, forecasts and AI agents, built from first principles and measured honestly.",
@@ -3434,31 +3444,40 @@
     {
       "id": "investing",
       "number": "01",
-      "title": "Deep Portfolio Constructor",
-      "kicker": "AI for long-term investing",
-      "line": "One question in three studies: can AI help someone who invests for decades, and how would you know? Grow the money, keep a pension promise funded, and measure what a central-bank surprise does to both.",
+      "title": "Institutional Portfolio Research",
+      "kicker": "Systematic allocation and pension research",
+      "line": "Three studies of portfolio construction, pension funding and institutional portfolio analytics.",
       "projects": [
         "deep-portfolio-constructor",
-        "pension-lab",
+        "pension-lab"
+      ]
+    },
+    {
+      "id": "macro",
+      "number": "02",
+      "title": "Global Macro & Cross-Asset Research",
+      "kicker": "Macroeconomics and financial markets",
+      "line": "Monetary policy transmission, cross-asset responses and macroeconomic scenarios.",
+      "projects": [
         "world-shock-lab"
       ]
     },
     {
       "id": "forecasting",
-      "number": "02",
-      "title": "Time-Series Foundation Model",
+      "number": "03",
+      "title": "Probabilistic Time-Series Forecasting",
       "kicker": "Deep learning from scratch",
-      "line": "A forecasting model built and trained from first principles, and the audit that caught a public benchmark leaking its own test data.",
+      "line": "Distributional forecasting, benchmark integrity and uncertainty quantification.",
       "projects": [
         "tsfm"
       ]
     },
     {
       "id": "agents",
-      "number": "03",
-      "title": "Aurvane",
-      "kicker": "Agentic AI",
-      "line": "A trust layer for AI agents that act with real money and data: signed mandates, a check on every action, and a log that cannot be rewritten.",
+      "number": "05",
+      "title": "Aurvane — AI Governance & Risk Controls",
+      "kicker": "Agentic AI and risk controls",
+      "line": "Signed mandates, bounded actions and traceability for AI agents.",
       "projects": [
         "aurvane"
       ]
@@ -3467,8 +3486,8 @@
   "more": [
     {
       "id": "epicentre",
-      "number": "04",
-      "title": "ÉPICENTRE",
+      "number": "06",
+      "title": "ÉPICENTRE — Portfolio Risk Intelligence",
       "kicker": "PolyFinances Datathon 2026, team entry",
       "purpose": "See through your ETFs and replay a portfolio change against market history and your own loss limit, before you place the order. Claude explains the result by choosing evidence the code already calculated.",
       "headline": {
@@ -3498,12 +3517,16 @@
           "kind": "repo",
           "external": true
         }
-      ]
+      ],
+      "group": "datathon",
+      "research_summary": "Team datathon project: ETF look-through, concentration risk and historical portfolio replay.",
+      "research_note": "Educational simulations; no real orders are placed.",
+      "study": "ÉPICENTRE — Portfolio Risk Intelligence"
     },
     {
       "id": "quant-toolkit",
-      "number": "05",
-      "title": "Quant and institutional toolkit",
+      "number": "07",
+      "title": "Institutional Portfolio Analytics",
       "kicker": "Capital markets, risk and private markets",
       "purpose": "The machinery around a portfolio, built and tested on public data: a factor risk model with Black-Litterman and a tracking-error budget, attribution in SQL, VaR backtests, derivatives and rates pricing, LDI liquidity stress, private-markets pacing, an anomaly zoo, and Excel models checked cell by cell against Python.",
       "headline": {
@@ -3532,6 +3555,69 @@
           "kind": "repo",
           "external": true
         }
+      ],
+      "group": "investing",
+      "research_summary": "Factor risk, Black-Litterman, attribution, rates, derivatives, currency hedging and private-market pacing.",
+      "research_note": "Tested analytical toolkit; not a pre-registered investment strategy.",
+      "study": "Institutional Portfolio Analytics"
+    }
+  ],
+  "catalog": [
+    {
+      "id": "investing",
+      "number": "01",
+      "title": "Institutional Portfolio Research",
+      "repository": "deep-portfolio-constructor",
+      "kicker": "Systematic allocation and pension research",
+      "line": "Three studies of portfolio construction, pension funding and institutional portfolio analytics.",
+      "projects": [
+        "deep-portfolio-constructor",
+        "pension-lab",
+        "quant-toolkit"
+      ]
+    },
+    {
+      "id": "macro",
+      "number": "02",
+      "title": "Global Macro & Cross-Asset Research",
+      "repository": "world-shock-lab",
+      "kicker": "Macroeconomics and financial markets",
+      "line": "Monetary policy transmission, cross-asset responses and macroeconomic scenarios.",
+      "projects": [
+        "world-shock-lab"
+      ]
+    },
+    {
+      "id": "forecasting",
+      "number": "03",
+      "title": "Probabilistic Time-Series Forecasting",
+      "repository": "tsfm-from-scratch",
+      "kicker": "Deep learning from scratch",
+      "line": "Distributional forecasting, benchmark integrity and uncertainty quantification.",
+      "projects": [
+        "tsfm"
+      ]
+    },
+    {
+      "id": "datathon",
+      "number": "04",
+      "title": "ÉPICENTRE — Portfolio Risk Intelligence",
+      "repository": "poly-datathon-2026",
+      "kicker": "Team datathon project",
+      "line": "ETF look-through, risk attribution and historical portfolio replay.",
+      "projects": [
+        "epicentre"
+      ]
+    },
+    {
+      "id": "agents",
+      "number": "05",
+      "title": "Aurvane — AI Governance & Risk Controls",
+      "repository": "Aurvane",
+      "kicker": "Agentic AI and risk controls",
+      "line": "Signed mandates, bounded actions and traceability for AI agents.",
+      "projects": [
+        "aurvane"
       ]
     }
   ]
