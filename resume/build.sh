@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build both versions of the resume from the one .tex file (needs pdflatex).
+# Build investment resume (ReportLab) and legacy AI variant (pdfLaTeX).
 #   Sherif_Morsi_Resume.pdf     investing / quant (the one the site links)
 #   Sherif_Morsi_Resume_AI.pdf  AI / ML engineering
 set -euo pipefail
@@ -12,5 +12,5 @@ build() {  # $1 = version number, $2 = output name
   grep -q 'Output written on .* (1 page' "$tmp/$2.log" || { echo "$2: not one page"; exit 1; }
   cp "$tmp/$2.pdf" "$2.pdf"; echo "built $2.pdf (1 page)"
 }
-build 0 Sherif_Morsi_Resume
+python3 investment_resume.py
 build 1 Sherif_Morsi_Resume_AI
