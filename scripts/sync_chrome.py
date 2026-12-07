@@ -26,6 +26,7 @@ build in through dress() below.
 from __future__ import annotations
 
 import hashlib
+import html as html_lib
 import json
 import re
 from pathlib import Path
@@ -59,7 +60,7 @@ def header(prefix: str, current: str | None, home: bool) -> str:
     if home:
         items = [f'<a href="{href}" data-section="{href[1:]}">{label}</a>' for label, href in HOME_NAV]
     else:
-        items = [f'<a href="{prefix}#work">Work</a>']
+        items = [f'<a href="{prefix}research.html">Research</a>']
         for pid in ORDER:
             path = PATH_OF[pid]
             cur = ' aria-current="page"' if path == current else ""
@@ -86,7 +87,7 @@ def footer(prefix: str) -> str:
       <a href="https://github.com/shmorsi" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/sherif-morsi-a17628295/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="{prefix}{RESUME}">Resume</a>
-      <a href="{prefix}#work">All projects</a>
+      <a href="{prefix}research.html">All research</a>
     </span>
   </footer>"""
 
@@ -126,7 +127,7 @@ def unlink_private(html: str) -> str:
 def project_switch(pid: str) -> str:
     i = ORDER.index(pid)
     prev_id, next_id = ORDER[i - 1], ORDER[(i + 1) % len(ORDER)]
-    title = lambda x: PROJECTS[x]["title"]  # noqa: E731
+    title = lambda x: html_lib.escape(PROJECTS[x]["title"])  # noqa: E731
     num = lambda x: PROJECTS[x]["number"]  # noqa: E731
     return (f'<nav class="project-switch" aria-label="Other projects">\n'
             f'        <a href="../{PATH_OF[prev_id]}"><span class="label">Previous · {num(prev_id)}</span><strong>{title(prev_id)}</strong></a>\n'
@@ -137,8 +138,12 @@ def project_switch(pid: str) -> str:
 def projectize(html: str, pid: str) -> str:
     """Mark and project label in the hero, the section index, and previous/next projects."""
     p = PROJECTS[pid]
+    title = html_lib.escape(p["title"])
+    html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{title} · Sherif Morsi</title>", html, count=1)
+    html = re.sub(r'(property="og:title" content="|name="twitter:title" content=")[^"]*"', lambda m: m[1] + title + ' · Sherif Morsi"', html)
+    html = re.sub(r"(<h1[^>]*>).*?(</h1>)", lambda m: m[1] + title + m[2], html, count=1, flags=re.S)
     live = " is-live" if pid == "world-shock-lab" else ""
-    meta = (f'<a class="text-link all-link" href="../#work">All projects</a>\n'
+    meta = (f'<a class="text-link all-link" href="../research.html">All research</a>\n'
             f'      <div class="project-meta">\n'
             f'        <img class="mark" src="../assets/marks/{pid}.svg" alt="" width="72" height="72">\n'
             f'        <p class="label"><span class="num">{p["number"]}</span> {p["kicker"]} · <span class="status{live}">{STATUS[pid]}</span></p>\n'
@@ -147,10 +152,10 @@ def projectize(html: str, pid: str) -> str:
     html = re.sub(r'\s*<nav class="studies".*?</nav>', "", html, count=1, flags=re.S)
     group = next(g for g in DATA["groups"] if pid in g["projects"])
     if len(group["projects"]) > 1:
-        links = "".join(f'<a href="../{PATH_OF[x]}"{" aria-current=\"page\"" if x == pid else ""}><span class="num">{PROJECTS[x]["number"]}</span>{PROJECTS[x]["study"]}</a>'
+        links = "".join(f'<a href="../{PATH_OF[x]}"{" aria-current=\"page\"" if x == pid else ""}><span class="num">{PROJECTS[x]["number"]}</span>{html_lib.escape(PROJECTS[x]["study"])}</a>'
                         for x in group["projects"])
         meta += (f'\n      <nav class="studies" aria-label="The studies of this project">'
-                 f'<span class="label">{group["title"]} · {len(group["projects"])} studies</span>{links}</nav>')
+                 f'<span class="label">{html_lib.escape(group["title"])} · {len(group["projects"])} chapters</span>{links}</nav>')
     html, n = re.subn(r'<a class="text-link (?:back|all-link)[^"]*" href="[^"]*">[^<]*</a>\s*'
                       r'(?:<p class="label">[^<]*</p>|<div class="(?:mission|project)-meta">.*?</div>)',
                       lambda m: meta, html, count=1, flags=re.S)

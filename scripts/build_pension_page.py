@@ -150,7 +150,7 @@ def stress_section() -> str:
 
 
 def page() -> str:
-    title = "Pension Lab · Sherif Morsi"
+    title = "Pension Asset-Liability Management · Sherif Morsi"
     desc = ("A pension plan that is 90% funded, 60 years of inflation-indexed promises, and five ways to invest: what each costs the plan's sponsor over 20 years, "
             "tested on simulated futures and on real history under rules fixed in advance.")
     alt = f"Pension Lab. What a pension promise costs to keep: {P['stats']['costLearned']['display']} per $100 promised for a learned policy, {P['stats']['costGlide']['display']} for a glide path, in simulation."
@@ -197,7 +197,7 @@ def page() -> str:
     <header class="cs-hero wrap">
       <a class="text-link all-link" href="../#work">All projects</a>
       <p class="label">Pension Lab</p>
-      <h1>Keeping a pension promise funded</h1>
+      <h1>Pension Asset-Liability Management</h1>
       {b("purpose", "p").replace("<p ", '<p class="cs-purpose" ')}
       <p class="proves"><span class="label">What it proves</span>{b("proves")}</p>
       <p class="cs-summary">{b("summary")}</p>

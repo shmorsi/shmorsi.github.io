@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Deep Portfolio Constructor · Sherif Morsi</title>
+  <title>Systematic Portfolio Construction · Sherif Morsi</title>
   <meta name="description" content="A long-only portfolio for long-term wealth, built by a neural network in PyTorch: a transformer trained on the growth of wealth itself through a differentiable simulator of buying, holding and paying to trade, tested out of sample from 1960.">
   <meta name="author" content="Sherif Morsi">
   <meta name="theme-color" content="#000000">
@@ -12,14 +12,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Sherif Morsi">
   <meta property="og:url" content="https://shmorsi.github.io/projects/deep-portfolio-constructor.html">
-  <meta property="og:title" content="Deep Portfolio Constructor · Sherif Morsi">
+  <meta property="og:title" content="Systematic Portfolio Construction · Sherif Morsi">
   <meta property="og:description" content="A neural network that builds a long-only portfolio for long-term wealth, trained on the growth of wealth after every trading cost.">
   <meta property="og:image" content="https://shmorsi.github.io/assets/og-dpc.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Deep Portfolio Constructor: a neural network that builds a long-only portfolio for long-term wealth.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Deep Portfolio Constructor · Sherif Morsi">
+  <meta name="twitter:title" content="Systematic Portfolio Construction · Sherif Morsi">
   <meta name="twitter:description" content="A neural network that builds a long-only portfolio for long-term wealth, trained on the growth of wealth after every trading cost.">
   <meta name="twitter:image" content="https://shmorsi.github.io/assets/og-dpc.png">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
     <a class="wordmark" href="../">Sherif Morsi</a>
     <div class="header-tools">
       <nav class="site-nav" id="site-nav" aria-label="Main" data-site-nav>
-        <a href="../#work">Work</a>
+        <a href="../research.html">Research</a>
         <a href="../projects/deep-portfolio-constructor.html" aria-current="page">Portfolio</a>
         <a href="../projects/pension-lab.html">Pension</a>
         <a href="../projects/world-shock-lab.html">Shock Lab</a>
@@ -50,13 +50,13 @@
   </header>
   <main id="main">
     <header class="cs-hero wrap has-scene">
-      <a class="text-link all-link" href="../#work">All projects</a>
+      <a class="text-link all-link" href="../research.html">All research</a>
       <div class="project-meta">
         <img class="mark" src="../assets/marks/deep-portfolio-constructor.svg" alt="" width="72" height="72">
-        <p class="label"><span class="num">01.1</span> Deep learning and long-term investing · <span class="status">Pre-registered</span></p>
+        <p class="label"><span class="num">01</span> Deep learning and long-term investing · <span class="status">Pre-registered</span></p>
       </div>
-      <nav class="studies" aria-label="The studies of this project"><span class="label">Deep Portfolio Constructor · 3 studies</span><a href="../projects/deep-portfolio-constructor.html" aria-current="page"><span class="num">01.1</span>Wealth study</a><a href="../projects/pension-lab.html"><span class="num">01.2</span>Pension Lab</a><a href="../projects/world-shock-lab.html"><span class="num">01.3</span>World Shock Lab</a></nav>
-      <h1>Deep Portfolio Constructor</h1>
+      <nav class="studies" aria-label="The studies of this project"><span class="label">Institutional Portfolio Research · 2 chapters</span><a href="../projects/deep-portfolio-constructor.html" aria-current="page"><span class="num">01</span>Systematic Portfolio Construction</a><a href="../projects/pension-lab.html"><span class="num">02</span>Pension Asset-Liability Management</a></nav>
+      <h1>Systematic Portfolio Construction</h1>
       <section class="plain" data-plain aria-label="In plain English"><p class="label">In plain English</p><p class="plain-lead">Can an AI grow a dollar more than simply buying the whole US stock market and holding it?</p><ol class="plain-steps"><li><b>The question</b> Put $1 into the US stock market in 1960 and leave it alone. Could an AI that adjusts the mix every month end up with more?</li><li><b>What it does</b> Every month it looks at <span class="fig-inline" data-bind="deep-portfolio-constructor.stats.industries.display">30</span> parts of the economy, from food to health to banks, and decides how much to hold in each. It never bets against a company and never borrows.</li><li><b>How it learned</b> It practised on decades of history and was judged on one thing only: how much money it would end with after paying for every trade. It was always tested on years it had never seen.</li><li><b>The honest result</b> $1 became <span class="fig-inline" data-bind="deep-portfolio-constructor.stats.wealthDeep.display">$1,368</span>, against <span class="fig-inline" data-bind="deep-portfolio-constructor.stats.wealthMarket.display">$929</span> for simply holding the market. I wrote the pass mark down before running the test, and this gap is too small to rule out luck. The site says so.</li></ol></section>
       <figure class="cs-scene" data-cs-scene>
         <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Growth of $1 invested in January 1960: the AI's portfolio against holding the market." data-scene="dpc" data-series='{"deep":[1.0,0.9,0.91,0.86,0.93,1.05,1.05,1.06,1.15,1.14,0.91,0.94,1.08,1.14,1.2,1.24,1.3,1.4,1.43,1.48,1.49,1.58,1.53,1.68,1.82,1.83,1.75,1.57,1.7,1.94,1.98,2.12,2.11,2.0,2.27,2.37,2.45,2.38,2.26,2.13,2.1,2.09,1.7,2.01,2.21,2.42,2.43,2.43,2.51,2.69,2.66,2.73,2.9,2.69,2.47,2.73,2.43,2.41,2.15,1.63,1.73,2.17,2.5,2.23,2.42,2.84,2.91,2.95,3.12,2.95,3.12,3.04,3.08,2.99,3.28,3.6,3.33,3.65,3.86,4.25,4.34,4.09,4.74,5.3,5.89,6.14,6.18,5.49,5.92,5.7,5.62,6.3,7.62,8.53,9.69,9.46,9.35,9.13,8.79,9.65,9.89,10.93,11.84,11.3,13.2,15.47,16.7,15.74,16.49,19.95,20.81,22.08,16.99,18.31,19.44,19.27,19.48,20.98,22.9,25.01,25.05,24.48,25.88,22.7,24.53,29.01,29.47,31.27,34.22,34.29,34.84,36.22,39.83,42.69,43.46,45.43,45.79,44.8,44.26,47.15,46.95,51.07,54.96,59.55,63.22,66.43,68.8,69.67,74.98,74.64,84.83,93.14,96.07,108.21,110.16,100.97,120.79,124.0,133.38,125.52,139.34,145.01,141.58,148.74,145.39,130.23,137.14,117.6,130.26,129.72,112.72,90.68,98.08,94.59,109.85,113.72,127.85,131.24,132.36,131.7,144.38,144.1,146.11,154.23,153.53,158.29,156.79,165.05,175.48,177.85,189.93,196.91,193.75,173.58,172.22,158.37,119.09,108.17,128.55,150.04,157.66,166.45,147.3,164.1,185.81,200.93,199.51,171.81,193.51,213.54,210.54,224.52,224.21,249.34,259.49,275.03,301.54,305.84,322.37,323.42,341.74,343.89,339.03,315.24,329.42,337.35,348.61,359.03,381.59,393.45,403.42,424.53,455.32,453.73,477.68,505.67,438.61,493.09,512.75,517.02,558.62,437.61,530.22,582.48,673.77,725.06,769.68,768.43,824.23,812.98,700.06,666.39,734.68,746.11,789.28,764.57,853.15,926.24,927.88,999.79,1041.27,1032.95,1140.66,1235.9,1251.43,1256.34,1359.52,1368.24],"market":[1.0,0.93,0.97,0.92,1.01,1.15,1.15,1.19,1.28,1.25,0.99,1.02,1.16,1.23,1.29,1.34,1.4,1.49,1.54,1.6,1.63,1.68,1.64,1.78,1.86,1.83,1.75,1.59,1.7,1.94,2.0,2.15,2.18,2.05,2.32,2.41,2.49,2.41,2.31,2.22,2.22,2.17,1.73,2.05,2.24,2.5,2.5,2.49,2.6,2.78,2.78,2.84,3.04,2.82,2.61,2.81,2.49,2.45,2.2,1.66,1.8,2.25,2.62,2.31,2.49,2.9,2.97,3.02,3.17,2.97,3.1,3.03,3.07,2.97,3.25,3.55,3.32,3.6,3.75,4.05,4.1,3.83,4.43,4.99,5.46,5.58,5.54,4.9,5.28,4.85,4.82,5.37,6.41,7.13,8.03,7.92,7.85,7.55,7.4,8.07,8.2,9.04,9.71,9.28,10.87,12.49,13.24,12.19,12.65,15.26,15.78,16.75,12.88,13.9,14.8,14.85,15.18,16.26,17.67,19.45,19.55,18.89,19.94,16.85,18.35,21.44,21.38,22.75,24.76,24.43,24.5,25.31,27.2,28.31,28.5,29.63,30.2,29.05,28.84,30.43,30.23,33.01,36.12,39.46,41.38,43.75,45.73,46.98,50.22,50.57,59.1,64.86,66.03,74.99,76.76,67.67,82.2,85.0,91.69,85.79,101.12,106.03,101.92,102.23,91.75,80.59,86.64,72.75,81.91,82.71,71.99,59.83,64.63,62.45,72.86,75.51,84.85,86.89,88.08,86.14,94.81,92.73,94.68,98.49,100.65,105.96,103.96,108.5,116.22,117.76,124.9,126.7,122.81,111.22,108.9,100.02,78.05,70.37,81.68,94.67,100.42,106.58,94.62,105.56,117.7,125.08,125.08,106.23,118.87,134.35,130.03,138.08,138.33,153.9,158.69,169.24,186.62,189.83,198.52,198.74,208.83,212.3,213.16,197.4,209.32,210.82,216.17,226.5,237.12,251.06,259.01,271.58,290.25,289.43,300.41,322.34,275.63,314.06,327.09,329.06,359.97,287.06,351.82,386.05,444.16,472.07,510.74,509.31,553.25,524.44,435.61,418.61,446.52,480.34,521.9,505.24,565.73,623.57,646.07,684.87,706.95,671.08,747.05,810.51,830.97,794.19,912.58,928.77],"year":[1960,1960,1960,1960,1960,1961,1961,1961,1961,1962,1962,1962,1962,1963,1963,1963,1963,1964,1964,1964,1964,1965,1965,1965,1965,1966,1966,1966,1966,1967,1967,1967,1967,1968,1968,1968,1968,1969,1969,1969,1969,1970,1970,1970,1970,1971,1971,1971,1971,1972,1972,1972,1972,1973,1973,1973,1973,1974,1974,1974,1974,1975,1975,1975,1975,1976,1976,1976,1976,1977,1977,1977,1977,1978,1978,1978,1978,1979,1979,1979,1979,1980,1980,1980,1980,1981,1981,1981,1981,1982,1982,1982,1982,1983,1983,1983,1983,1984,1984,1984,1984,1985,1985,1985,1985,1986,1986,1986,1986,1987,1987,1987,1987,1988,1988,1988,1988,1989,1989,1989,1989,1990,1990,1990,1990,1991,1991,1991,1991,1992,1992,1992,1992,1993,1993,1993,1993,1994,1994,1994,1994,1995,1995,1995,1995,1996,1996,1996,1996,1997,1997,1997,1997,1998,1998,1998,1998,1999,1999,1999,1999,2000,2000,2000,2000,2001,2001,2001,2001,2002,2002,2002,2002,2003,2003,2003,2003,2004,2004,2004,2004,2005,2005,2005,2005,2006,2006,2006,2006,2007,2007,2007,2007,2008,2008,2008,2008,2009,2009,2009,2009,2010,2010,2010,2010,2011,2011,2011,2011,2012,2012,2012,2012,2013,2013,2013,2013,2014,2014,2014,2014,2015,2015,2015,2015,2016,2016,2016,2016,2017,2017,2017,2017,2018,2018,2018,2018,2019,2019,2019,2019,2020,2020,2020,2020,2021,2021,2021,2021,2022,2022,2022,2022,2023,2023,2023,2023,2024,2024,2024,2024,2025,2025,2025,2025,2026,2026,2026]}'>
@@ -364,8 +364,8 @@
       </section>
 
       <nav class="project-switch" aria-label="Other projects">
-        <a href="../aurvane/"><span class="label">Previous · 03</span><strong>Aurvane</strong></a>
-        <a href="../projects/pension-lab.html"><span class="label">Next · 01.2</span><strong>Pension Lab</strong></a>
+        <a href="../aurvane/"><span class="label">Previous · 05</span><strong>Aurvane — AI Governance &amp; Risk Controls</strong></a>
+        <a href="../projects/pension-lab.html"><span class="label">Next · 02</span><strong>Pension Asset-Liability Management</strong></a>
       </nav>
     </div>
   </main>
@@ -376,7 +376,7 @@
       <a href="https://github.com/shmorsi" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/sherif-morsi-a17628295/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="../resume/Sherif_Morsi_Resume.pdf">Resume</a>
-      <a href="../#work">All projects</a>
+      <a href="../research.html">All research</a>
     </span>
   </footer>
 </body>
