@@ -374,10 +374,10 @@ def _template(which: str) -> str:
     count = len(DATA["groups"])
     words = {3: "Three", 4: "Four", 5: "Five", 6: "Six"}.get(count, str(count))
     links = {pid: page_href(P[pid]) for pid in ORDER}
-    lead = f"""          <p class="hero-badge"><span class="pulse" aria-hidden="true"></span>Open to internships from January 2027</p>
+    lead = f"""          <p class="hero-badge"><span class="pulse" aria-hidden="true"></span>Incoming National Bank AI Developer Intern</p>
           <h1 id="hero-title">Sherif Morsi</h1>
           <p class="hero-lead">{tagline}</p>
-          <p class="hero-meta">Third-year Computer Science student at Concordia University, Montreal. Open to 4 to 16 month internships anywhere in Canada, with pension funds, asset managers and AI teams.</p>
+          <p class="hero-meta">Third-year Computer Science student at Concordia University, Montreal. Seeking 4- or 8-month institutional investment internships for Fall 2027 or Winter 2028.</p>
           <div class="actions">
             <a class="button button-solid" href="{RESUME}" download>Resume</a>
             <a class="button" href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -446,11 +446,11 @@ def _template(which: str) -> str:
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid wrap">
         <div class="hero-copy">
-          <p class="hero-badge"><span class="pulse" aria-hidden="true"></span>Open to internships from January 2027</p>
+          <p class="hero-badge"><span class="pulse" aria-hidden="true"></span>Incoming National Bank AI Developer Intern</p>
           <p class="eyebrow">Computer Science · Concordia University · Montreal</p>
           <h1 id="hero-title">Sherif Morsi</h1>
           <p class="hero-lead">{tagline}</p>
-          <p class="hero-meta">Third-year Computer Science student. Open to 4 to 16 month internships anywhere in Canada from January 2027, with pension funds, asset managers and AI teams: portfolio construction, quantitative research, machine learning and AI agents.</p>
+          <p class="hero-meta">Third-year Computer Science student. Seeking 4- or 8-month internships for Fall 2027 or Winter 2028 in portfolio construction, asset allocation, quantitative research and global macro.</p>
           <div class="actions">
             <a class="button button-solid" href="./#ride">Take the ride</a>
             <a class="button" href="{RESUME}" download>Resume</a>
@@ -540,6 +540,15 @@ def _template(which: str) -> str:
           <h2 id="experience-title">Experience</h2>
         </div>
         <article class="role" data-reveal>
+          <p class="when"><b>National Bank Direct Brokerage</b>Starting Jan 2027<br>Montréal, QC</p>
+          <div>
+            <h3>Incoming AI Developer Intern</h3>
+            <ul>
+              <li>Selected to contribute to AI agents, user interfaces, databases and secure API integrations for a self-directed investing platform.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role" data-reveal>
           <p class="when"><b>Nokia</b>Aug 2026 to Sep 2026<br>Cairo, Egypt</p>
           <div>
             <h3>AI &amp; Machine Learning Intern</h3>
@@ -564,7 +573,7 @@ def _template(which: str) -> str:
           <div>
             <h3>Bachelor of Computer Science</h3>
             <ul>
-              <li>Available Winter 2027 (January to April 2027) for 4, 8, 12, or 16 months, anywhere in Canada. Willing to relocate within Canada.</li>
+              <li>Available Fall 2027 or Winter 2028 for 4 or 8 months. Willing to relocate within Canada.</li>
               <li>Coursework includes probability, linear algebra, multivariable calculus, machine learning, artificial intelligence, data structures and algorithms, and object-oriented programming.</li>
               <li>Quantitative Research and Competitions Club (QUARCC), member.</li>
             </ul>
@@ -596,8 +605,8 @@ def _template(which: str) -> str:
             <p class="lede">I build AI for long-term investing, train the models underneath it, and write the measurement down, including when the answer is no.</p>
             <dl class="ticket-facts">
               <div><dt>Passenger</dt><dd>Sherif Morsi</dd></div>
-              <div><dt>Departs</dt><dd>January 2027</dd></div>
-              <div><dt>Stay</dt><dd>4 to 16 months</dd></div>
+              <div><dt>Next term</dt><dd>Fall 2027</dd></div>
+              <div><dt>Stay</dt><dd>4 or 8 months</dd></div>
               <div><dt>Class</dt><dd>Internship</dd></div>
             </dl>
           </div>
@@ -617,7 +626,7 @@ def _template(which: str) -> str:
         <dl class="facts">
           <div><dt>Based</dt><dd>Montreal, Quebec, Canada</dd></div>
           <div><dt>Status</dt><dd>Canadian permanent resident. UAE Golden Visa.</dd></div>
-          <div><dt>Open to</dt><dd>Internships of 4, 8, 12, or 16 months, anywhere in Canada, from January 2027</dd></div>
+          <div><dt>Open to</dt><dd>4- or 8-month internships, Fall 2027 or Winter 2028</dd></div>
           <div><dt>Languages</dt><dd>English, Arabic, and French (learning)</dd></div>
           <div><dt>Also</dt><dd>QUARCC member. Arab Run Club Montreal. John Molson Book Club.</dd></div>
         </dl>
