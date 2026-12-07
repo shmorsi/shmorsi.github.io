@@ -370,8 +370,8 @@ def _cut(html_text: str, which: str) -> str:
 def _template(which: str) -> str:
     title, url = HEAD[which]
     tagline = e(DATA["tagline"])
-    titles = ", ".join(g["title"] + (f" ({', '.join(P[i]['study'] for i in g['projects'])})" if len(g["projects"]) > 1 else "") for g in DATA["groups"])
-    count = len(DATA["groups"])
+    titles = ", ".join(P[pid]["title"] for pid in ORDER)
+    count = len(ORDER)
     words = {3: "Three", 4: "Four", 5: "Five", 6: "Six"}.get(count, str(count))
     links = {pid: page_href(P[pid]) for pid in ORDER}
     lead = f"""          <p class="hero-badge"><span class="pulse" aria-hidden="true"></span>Incoming National Bank AI Developer Intern</p>
@@ -403,7 +403,7 @@ def _template(which: str) -> str:
   <meta property="og:locale" content="en_CA">
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{title}">
-  <meta property="og:description" content="{tagline} {words} projects, each with its own page and every figure traced to a result file.">
+  <meta property="og:description" content="{tagline} {words} interactive research chapters, with every figure traced to a result file.">
   <meta property="og:image" content="https://shmorsi.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -493,8 +493,8 @@ def _template(which: str) -> str:
       <div class="wrap">
         <div class="section-head" data-reveal>
           <p class="label">The voyage</p>
-          <h2 id="work-title">{words} projects, in plain English</h2>
-          <p>The first is about investing for decades, which is a long voyage with a promise at the end of it: pensions to pay. It comes in three studies: the engine that grows the money, the promise and what it costs to keep, and the weather station that measures the storms. The second is the navigator, a forecasting model built from scratch. The third is the shield, a lock that keeps AI agents inside limits a person signed. Keep scrolling: each picture is built from real results.</p>
+          <h2 id="work-title">{words} interactive research chapters</h2>
+          <p>Five interactive chapters: systematic portfolio construction, pension asset-liability management, global macro research, probabilistic forecasting and AI governance. The complete research index includes two additional studies. Each picture is built from real results.</p>
           <p class="skip-story"><a class="text-link" href="#explore">In a hurry? Skip to the results you can try</a></p>
         </div>
       </div>
@@ -508,7 +508,7 @@ def _template(which: str) -> str:
         <div class="section-head" data-reveal>
           <p class="label">Explore</p>
           <h2 id="explore-title">Try the results yourself</h2>
-          <p>The same {words.lower()} projects, hands-on. Pick an investing strategy, size a central-bank surprise, or switch the AI guard on and off. Every underlined word has a one-tap definition.</p>
+          <p>The same {words.lower()} research chapters, hands-on. Pick an investing strategy, size a central-bank surprise, or switch the AI guard on and off. Every underlined word has a one-tap definition.</p>
         </div>
         {feature()}
         <ol class="cards{" is-even" if len(CARDS) % 2 == 0 else ""}">{"".join(card(i) for i in CARDS)}
