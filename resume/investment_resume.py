@@ -1,94 +1,140 @@
 #!/usr/bin/env python3
-"""Build the one-page investment resume. Requires reportlab; no network."""
+"""Build the one-page, monochrome investment/CS resume (ReportLab)."""
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import letter
-from reportlab.lib.colors import HexColor
-from reportlab.lib.utils import simpleSplit
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
 from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.lib.colors import black
 
 OUT = Path(__file__).with_name('Sherif_Morsi_Resume.pdf')
 c = canvas.Canvas(str(OUT), pagesize=letter, pageCompression=1, invariant=1)
-c.setTitle('Sherif Morsi | Investment Research Resume')
+c.setTitle('Sherif Morsi - Resume')
 c.setAuthor('Sherif Morsi')
-c.setSubject('Institutional investing, portfolio construction, global macro and quantitative research')
-L, R, W = 40, 572, 532
-ink, muted, rule = map(HexColor, ('#17202B','#405060','#B9C3CE'))
-y = 755
+c.setSubject('Institutional investing, portfolio construction and quantitative research')
+L, R = 36, 576
+Y = 756
+BODY = 10.2
+LEAD = 12.0
 
-def text(s, size=10.1, bold=False, x=L, color=ink):
-    global y
-    c.setFont('Helvetica-Bold' if bold else 'Helvetica', size)
-    c.setFillColor(color)
-    c.drawString(x,y,s)
-    y -= size+3
+def line(s, size=BODY, font='Helvetica', x=L, right=False, center=False):
+    c.setFont(font, size)
+    if right:
+        c.drawRightString(x, Y, s)
+    elif center:
+        c.drawCentredString(x, Y, s)
+    else:
+        c.drawString(x, Y, s)
+
+def paragraph(markup, indent=0, size=BODY, leading=LEAD):
+    global Y
+    st = ParagraphStyle('body', fontName='Helvetica', fontSize=size, leading=leading,
+                        textColor=black, spaceAfter=0, allowWidows=1, allowOrphans=1)
+    p = Paragraph(markup, st)
+    _, h = p.wrap(R-L-indent, 1000)
+    p.drawOn(c, L+indent, Y-h+leading-size*0.15)
+    Y -= h
 
 def section(s):
-    global y
-    y -= 8
-    text(s.upper(),10.7,True)
-    c.setStrokeColor(rule); c.setLineWidth(.65); c.line(L,y+3,R,y+3)
-    y -= 7
+    global Y
+    Y -= 8
+    line(s, 12.1, 'Helvetica-Bold')
+    c.setLineWidth(.55); c.line(L, Y-3, R, Y-3)
+    Y -= 15
 
-def head(s,date=''):
-    global y
-    if stringWidth(s,'Helvetica-Bold',10.5)+stringWidth(date,'Helvetica',9.4)>W-12: raise ValueError(s)
-    c.setFont('Helvetica',9.4); c.setFillColor(muted); c.drawRightString(R,y,date)
-    text(s,10.5,True)
+def pair(left, right='', font='Helvetica-Bold', size=10.4, rfont='Helvetica'):
+    global Y
+    if stringWidth(left,font,size)+stringWidth(right,rfont,10.1)>R-L-19:
+        raise ValueError('Heading too wide: '+left)
+    line(left,size,font,L+10)
+    line(right,10.1,rfont,R,right=True)
+    Y -= 12.3
 
-def para(s,bullet=False):
-    global y
-    x=L+10 if bullet else L
-    lines=simpleSplit(s,'Helvetica',10.0,R-x)
-    if bullet:
-        c.setFillColor(ink);c.circle(L+2,y+3,1.35,stroke=0,fill=1)
-    for line in lines: text(line,10.0,x=x)
-    y -= 1
+def bullet(s):
+    line('-',BODY,'Helvetica',L+11)
+    paragraph(s,indent=21)
 
-def project(s,url):
-    global y
-    c.setFillColor(ink);c.setFont('Helvetica-Bold',10.5);c.drawString(L,y,s)
-    c.setFillColor(muted);c.setFont('Helvetica',9.5);c.drawRightString(R,y,'Research / code')
-    c.linkURL(url,(R-75,y-2,R,y+10),relative=0,thickness=0)
-    y -= 15
+def gap(n=3):
+    global Y
+    Y -= n
 
-def gap():
-    global y
-    y -= 4
+def links(parts, size=9.4):
+    global Y
+    widths=[stringWidth(t,'Helvetica',size) for t,_ in parts]
+    x=(L+R-sum(widths))/2
+    for (t,url),w in zip(parts,widths):
+        line(t,size,x=x)
+        if url:
+            c.setLineWidth(.35);c.line(x,Y-1.5,x+w,Y-1.5)
+            c.linkURL(url,(x,Y-2,x+w,Y+size),relative=0,thickness=0)
+        x+=w
+    Y-=11.8
 
-text('Sherif Morsi',24,True)
-text('Montreal, QC | +1 (438) 596-6468 | shmorsi@outlook.com',10,color=muted)
-for label,url,x in [('shmorsi.github.io','https://shmorsi.github.io/',40),('github.com/shmorsi','https://github.com/shmorsi',156),('LinkedIn','https://www.linkedin.com/in/sherif-morsi-a17628295/',285)]:
-    c.setFont('Helvetica',9.8);c.setFillColor(muted);c.drawString(x,y,label);c.linkURL(url,(x,y-2,x+stringWidth(label,'Helvetica',9.8),y+10),relative=0,thickness=0)
-y-=15
-section('Profile')
-para('Computer Science student and incoming National Bank AI Developer Intern pursuing institutional investing, portfolio construction and global macro research. Independent research in asset-liability management, factor risk and empirical financial modelling.')
+def project(title, tools, url, page):
+    global Y
+    left=L+10
+    line(title,10.4,'Helvetica-Bold',left)
+    x=left+stringWidth(title,'Helvetica-Bold',10.4)+6
+    sep=' | '
+    if x+stringWidth(sep+tools+' | GitHub | Research','Helvetica',9.6)>R:
+        raise ValueError('Project heading too wide: '+title)
+    line(sep+tools+' | ',9.6,'Helvetica-Oblique',x)
+    x+=stringWidth(sep+tools+' | ','Helvetica-Oblique',9.6)
+    for label,target in [('GitHub',url),('Research',page)]:
+        w=stringWidth(label,'Helvetica-Bold',9.6)
+        line(label,9.6,'Helvetica-Bold',x)
+        c.setLineWidth(.35);c.line(x,Y-1.5,x+w,Y-1.5)
+        c.linkURL(target,(x,Y-2,x+w,Y+10),relative=0,thickness=0)
+        x+=w
+        if label=='GitHub':
+            line(' | ',9.6,x=x);x+=stringWidth(' | ','Helvetica',9.6)
+    Y-=13.2
+
+line('Sherif Morsi',24,'Helvetica-Bold',(L+R)/2,center=True)
+Y-=16
+links([('Montréal, QC, Canada | +1 (438) 596-6468 | ',None),('shmorsi@outlook.com','mailto:shmorsi@outlook.com')])
+links([('Canadian Permanent Resident | ',None),('LinkedIn','https://www.linkedin.com/in/sherif-morsi-a17628295/'),(' | ',None),('github.com/shmorsi','https://github.com/shmorsi'),(' | ',None),('shmorsi.github.io','https://shmorsi.github.io/')])
+section('Summary')
+paragraph('Computer Science student and incoming <b>National Bank AI Developer Intern</b> targeting institutional investing, portfolio construction and quantitative research. Independent research in <b>asset allocation, pension asset-liability management, global macro and financial risk</b>, using Python, SQL and empirical validation.')
 section('Education')
-head('Concordia University | Bachelor of Computer Science','Expected May 2028')
-para('Availability: Fall 2027 or Winter 2028 (4 or 8 months). Coursework: Financial Markets, Probability, Linear Algebra, Machine Learning, Data Structures. Member, QUARCC.')
+pair('Concordia University','Montréal, QC, Canada')
+pair('Bachelor of Computer Science','Expected May 2028',rfont='Helvetica-Oblique')
+bullet('<b>Availability:</b> Fall 2027 or Winter 2028, 4- or 8-month internships')
+bullet('<b>Coursework:</b> Financial Markets, Probability, Linear Algebra, Machine Learning, Data Structures &amp; Algorithms')
+bullet('<b>Activities:</b> Member, QUARCC (Quantitative Research and Competitions Club)')
 section('Experience')
-head('National Bank Direct Brokerage | Incoming AI Developer Intern','Jan 2027 start')
-para('Selected to contribute to AI agents, user interfaces, databases and secure API integrations for a self-directed investment platform.',True)
+pair('Artificial Intelligence Developer Intern (Incoming)','Jan 2027 start')
+pair('National Bank of Canada (National Bank Direct Brokerage)','Montréal, QC, Canada',rfont='Helvetica-Oblique')
+bullet('Selected to contribute to <b>AI agents</b>, user interfaces, databases and secure API integrations for a self-directed investing platform using AWS and Amazon Bedrock.')
 gap()
-head('Nokia / Orange Egypt | AI & Machine Learning Intern','Aug - Sep 2026')
-para('Built PyTorch forecasts of 5G energy demand and telemetry pipelines supporting network optimization; trained in agentic AI for network slicing.',True)
+pair('AI & Machine Learning Intern','Aug 2026 – Sep 2026')
+pair('Nokia × Orange Egypt Hybrid Internship Program','Cairo, Egypt',rfont='Helvetica-Oblique')
+bullet('Built <b>PyTorch</b> forecasts of 5G energy demand and data pipelines supporting network optimization.')
+bullet('Trained in agentic AI for intent-based network slicing; presented to cross-functional engineering teams.')
 gap()
-head('Qatar National Bank | Credit Analyst Job Shadow','Aug - Sep 2025')
-para('Supported SME credit review through Python and SQL financial-record validation; exposure to probability of default and IFRS 9 expected credit loss.',True)
-section('Selected investment research')
-project('Institutional Portfolio Construction & Risk Analytics','https://github.com/shmorsi/deep-portfolio-constructor')
-para('Evaluated long-only allocation across 30 US industries (1960-2026), net of trading costs; +0.58% annual log growth versus market, not statistically significant.',True)
-para('Implemented Black-Litterman, factor risk, tracking-error budgets, Brinson attribution in SQL, VaR validation, FX hedging and private-market pacing.',True)
+pair('Credit Analyst Job Shadow','Aug 2025 – Sep 2025')
+pair('Qatar National Bank (QNB)','Cairo, Egypt',rfont='Helvetica-Oblique')
+bullet('Supported SME credit review, including probability of default (PD) and IFRS 9 expected credit loss (ECL), with financial-record validation in <b>Python and SQL</b>.')
+bullet('Automated a recurring Excel credit report with VBA and developed Power BI reporting dashboards.')
+section('Projects')
+project('Institutional Portfolio Construction & Risk Analytics','Python, PyTorch, CVXPY, SQL','https://github.com/shmorsi/deep-portfolio-constructor','https://shmorsi.github.io/projects/toolkit.html')
+bullet('Built and evaluated long-only strategies across 30 US industries in a <b>pre-registered walk-forward backtest</b> (1960–2026): +0.58% annual log growth versus the market, net of costs, not statistically significant.')
+bullet('Implemented <b>Black-Litterman, factor risk, tracking-error budgets</b>, Brinson attribution in SQL, VaR validation, FX hedging and private-market commitment pacing; tested derivatives and yield-curve analytics.')
 gap()
-project('Pension Asset-Liability Management','https://shmorsi.github.io/projects/pension-lab.html')
-para('Modelled a 90%-funded plan with inflation-indexed liabilities; evaluated LDI and dynamic allocation across 10,000 simulated futures.',True)
-para('Learned policy reduced simulated sponsor cost ($5.0 vs $9.9 per $100); historical evaluation found no detectable improvement over the glide path.',True)
+project('Pension Asset-Liability Management','Python, PyTorch, Excel','https://github.com/shmorsi/deep-portfolio-constructor/tree/main/src/dpc/pension','https://shmorsi.github.io/projects/pension-lab.html')
+bullet('Modelled a 90%-funded pension plan with 60 years of inflation-indexed liabilities; compared liability-driven investing (LDI), glide paths and dynamic allocation across <b>10,000 simulated futures</b>.')
+bullet('Reduced simulated sponsor cost from $9.9 to $5.0 per $100 promised; historical testing found <b>no detectable improvement</b> over the glide path. Built Excel funding and liquidity stress models.')
 gap()
-project('Global Macro & Cross-Asset Research','https://github.com/shmorsi/world-shock-lab')
-para('Estimated Fed, Bank of Canada and oil-shock responses across 53 markets using event studies and econometric identification; replicated 11 of 13 published findings.',True)
-para('Benchmarked machine learning against linear models and built cross-asset scenario analysis; no detectable mean-forecast improvement.',True)
-section('Technical skills')
-para('Investing: Asset allocation, ALM/LDI, fixed income, duration, derivatives, factor risk, VaR/CVaR, attribution. Tools: Python, SQL, Excel/VBA, Power BI, PyTorch, pandas, NumPy, SciPy, CVXPY, DuckDB, Git. Languages: English (fluent), Arabic (native), French (beginner).')
-if y<32: raise ValueError(f'Content exceeds page: {y}')
+project('Global Macro & Cross-Asset Research','Python, Econometrics','https://github.com/shmorsi/world-shock-lab','https://shmorsi.github.io/projects/world-shock-lab.html')
+bullet('Estimated Federal Reserve, Bank of Canada and OPEC surprise effects across <b>53 markets</b> using event studies and econometric identification; replicated 11 of 13 published findings.')
+bullet('Benchmarked ML against linear models (no detectable mean-forecast improvement) and applied monetary policy shocks to pension funding and multi-asset scenario analysis.')
+section('Technical Skills')
+paragraph('<b>Investing &amp; Risk:</b> Portfolio Construction, Asset Allocation, ALM/LDI, Black-Litterman, Factor Risk, Tracking Error, Performance Attribution, VaR/CVaR, Fixed Income, Duration, Derivatives, Credit Risk, PD, IFRS 9 ECL',indent=10)
+paragraph('<b>Programming &amp; Analytics:</b> Python, SQL, Excel/VBA, Power BI, pandas, NumPy, SciPy, CVXPY, DuckDB, Git, pytest',indent=10)
+paragraph('<b>AI &amp; Engineering:</b> PyTorch, Machine Learning, Time-Series Forecasting, LLM Agents, RAG, AWS, Amazon Bedrock, Docker, FastAPI, CI/CD',indent=10)
+paragraph('<b>Certifications:</b> Anthropic Building with the Claude API; IBM Machine Learning with Python',indent=10)
+paragraph('<b>Languages:</b> English (fluent), Arabic (native), French (beginner)',indent=10)
+assert 30<=Y<=65, f'Unexpected bottom margin: {Y:.1f}'
 c.showPage();c.save()
-print(OUT, 'bottom:',y)
+print(f'{OUT} | bottom {Y:.1f}pt')
