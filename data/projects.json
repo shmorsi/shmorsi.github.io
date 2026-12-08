@@ -1192,9 +1192,9 @@
         }
       },
       "group": "investing",
-      "study": "Systematic Portfolio Construction",
       "research_summary": "Systematic allocation, long-only portfolio research, after-cost walk-forward testing and factor exposures.",
-      "research_note": "No statistically detectable advantage over the market in the primary test."
+      "research_note": "No statistically detectable advantage over the market in the primary test.",
+      "study": "Systematic Portfolio Construction"
     },
     {
       "id": "pension-lab",
@@ -2031,11 +2031,11 @@
       "why": "Most of the simulated saving came from patterns in the last twelve months that hold inside the runs of history the simulator replays. A plan cannot rely on them: real history, where every network had seen only the past, gave the same answer.",
       "stress": "The same rise in rates can hurt or help a pension plan, depending on why it happened.",
       "stressBand": "Both moves are inside their bands: the two channels are of similar size, so the net is small and these estimates do not settle its sign.",
-      "number": "02",
       "group": "investing",
-      "study": "Pension Asset-Liability Management",
+      "number": "02",
       "research_summary": "Funding risk, inflation-indexed liabilities, dynamic policies and liability-driven investment.",
-      "research_note": "Simulation gains were not confirmed in historical testing."
+      "research_note": "Simulation gains were not confirmed in historical testing.",
+      "study": "Pension Asset-Liability Management"
     },
     {
       "id": "world-shock-lab",

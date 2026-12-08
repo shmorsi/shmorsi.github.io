@@ -3,47 +3,47 @@
   "institutional": {
    "repository": "deep-portfolio-constructor",
    "path": "reports/institutional/summary.json",
-   "commit": "d10f3c7"
+   "commit": "6d0cdb1"
   },
   "derivatives": {
    "repository": "deep-portfolio-constructor",
    "path": "reports/derivatives/summary.json",
-   "commit": "d10f3c7"
+   "commit": "6d0cdb1"
   },
   "anomalies": {
    "repository": "deep-portfolio-constructor",
    "path": "reports/anomalies/summary.json",
-   "commit": "d10f3c7"
+   "commit": "6d0cdb1"
   },
   "excel": {
    "repository": "deep-portfolio-constructor",
    "path": "excel/verification.json",
-   "commit": "d10f3c7"
+   "commit": "6d0cdb1"
   },
   "stance_dev": {
    "repository": "world-shock-lab",
    "path": "results/stance/dev.json",
-   "commit": "0e93ee5"
+   "commit": "2fa4416"
   },
   "stance_test": {
    "repository": "world-shock-lab",
    "path": "results/stance/test.json",
-   "commit": "0e93ee5"
+   "commit": "2fa4416"
   },
   "stance_external": {
    "repository": "world-shock-lab",
    "path": "results/stance/external.json",
-   "commit": "0e93ee5"
+   "commit": "2fa4416"
   },
   "serve_export": {
    "repository": "tsfm-from-scratch",
    "path": "results/serve/export.json",
-   "commit": "e8bc109"
+   "commit": "6dccff4"
   },
   "serve_bench": {
    "repository": "tsfm-from-scratch",
    "path": "results/serve/bench_cpu_1thread.json",
-   "commit": "e8bc109"
+   "commit": "6dccff4"
   }
  },
  "institutional": {
