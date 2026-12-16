@@ -452,7 +452,7 @@ def _template(which: str) -> str:
           <p class="hero-lead">{tagline}</p>
           <p class="hero-meta">Third-year Computer Science student. Seeking 4- or 8-month internships for Fall 2027 or Winter 2028 in portfolio construction, asset allocation, quantitative research and global macro.</p>
           <div class="actions">
-            <a class="button button-solid" href="./#ride">Take the ride</a>
+            <a class="button button-solid" href="./#work">The studies</a>
             <a class="button" href="{RESUME}" download>Resume</a>
             <a class="button" href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="button" href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a>

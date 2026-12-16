@@ -93,15 +93,25 @@ def figures(repo: Path) -> tuple[dict[str, dict], dict | None]:
     return stats, table
 
 
-def slot(stats: dict[str, dict], decision: str, published: str, next_decision: str) -> str:
+def tail(stats: dict[str, dict], decision: str, next_decision: str, forecasts: list[dict]) -> str:
+    """Name the next decision only when a forecast for that date is committed."""
+    if any(row.get("decision_date") == next_decision for row in forecasts):
+        return f"The next forecasts, for the decisions of {bind('nextDecision', next_decision)}, publish ten days before."
+    if "liveScoredOn" in stats:
+        return (f"The last scored forecasts are the decisions of {bind('forecastDecision', decision)}, "
+                f"scored on {bind('liveScoredOn', stats['liveScoredOn']['display'])}. No later forecast is committed.")
+    return "No later forecast is committed, so a calendar date is not shown as next."
+
+
+def slot(stats: dict[str, dict], decision: str, published: str, next_decision: str, forecasts: list[dict]) -> str:
     """The "Live score" block of the project page. Every figure in it is a data-bind."""
-    tail = (f"The next forecasts, for the decisions of {bind('nextDecision', next_decision)}, publish ten days before.")
+    tail_text = tail(stats, decision, next_decision, forecasts)
     if "liveDecisions" not in stats:
         return f"""{START}
           <div class="slot-empty" aria-label="Live forecast score" data-slot="wsl-live-score" data-source="">
             <span class="label">Live score</span>
             <strong>Pending</strong>
-            <p>No decision has been scored, so there is no track record. This slot stays empty until <code>live/scores/</code> in the World Shock Lab repository contains the score files for the decisions of {bind('forecastDecision', decision)}. Scores are not filled in by hand. {tail}</p>
+            <p>No decision has been scored, so there is no track record. This slot stays empty until <code>live/scores/</code> in the World Shock Lab repository contains the score files for the decisions of {bind('forecastDecision', decision)}. Scores are not filled in by hand. {tail_text}</p>
           </div>
           {END}"""
     d = lambda k: bind(k, stats[k]["display"])  # noqa: E731
@@ -113,7 +123,7 @@ def slot(stats: dict[str, dict], decision: str, published: str, next_decision: s
             <p>This is not a track record yet. Two decisions on one day are one draw, the bands are wide enough that most outcomes should land inside them, and beating "no change" about half the time is what luck looks like. It takes years of decisions to tell a good forecaster from a lucky one, and each one will be added here as it is scored.</p>
           </div>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Live forecasts scored so far" data-table="{PID}.tables.liveScores"></div>
-          <p class="file-note">Counted from the score files in the project's <code>live/scores/</code>, which its own code writes once per decision and never edits (scored on {d("liveScoredOn")}). Scores are not filled in by hand. For series the project may not republish, a score file records only whether the outcome fell inside each band. {tail}</p>
+          <p class="file-note">Counted from the score files in the project's <code>live/scores/</code>, which its own code writes once per decision and never edits (scored on {d("liveScoredOn")}). Scores are not filled in by hand. For series the project may not republish, a score file records only whether the outcome fell inside each band. {tail_text}</p>
           {END}"""
 
 
@@ -137,7 +147,8 @@ def main(src: str) -> None:
     if START not in text or END not in text:
         raise SystemExit(f"{PAGE.name} has no live-score markers")
     s = project["stats"]
-    block = slot(stats, s["forecastDecision"]["display"], s["forecastPublished"]["display"], s["nextDecision"]["display"])
+    forecasts, _scores = read(repo)
+    block = slot(stats, s["forecastDecision"]["display"], s["forecastPublished"]["display"], s["nextDecision"]["display"], forecasts)
     before, rest = text.split(START, 1)
     PAGE.write_text(before + block + rest.split(END, 1)[1], encoding="utf-8")
     scored = stats.get("liveDecisions", {}).get("display", "0")

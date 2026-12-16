@@ -151,15 +151,43 @@ for path in html_files:
     page = path.read_text(encoding="utf-8")
     if "devpost" in page.lower():
         errors.append(f"{path.relative_to(ROOT)} links Devpost; that profile is empty")
-# The home page (index.html) is short: who, the ride, the five stops, approach, experience, contact. The chapters, the
-# telemetry strip, the cards and the charts to try live on voyage.html, which the checks below call `home`.
+# The home page is the research letter (scripts/home.py). The chapters and the charts to try live on
+# voyage.html, which the checks below call `home`.
 front = (ROOT / "index.html").read_text(encoding="utf-8")
 home = (ROOT / "voyage.html").read_text(encoding="utf-8")
 # index.html is written whole by scripts/home.py, on assets/home.css and assets/home.js.
-for needed, what in (("data-ride", "the ride"), ('id="work"', "the work"), ('id="approach"', "the approach"), ('id="experience"', "experience"),
-                     ('id="contact"', "contact"), ('href="voyage.html"', "a link to the voyage"), ("data-globe", "the Earth")):
+for needed, what in (('id="hero-title"', "the positioning line"), ('id="work"', "the research"),
+                     ('id="approach"', "the approach"), ('id="experience"', "experience"),
+                     ('id="contact"', "contact"), ('href="voyage.html"', "a link to the long reading"),
+                     ('href="resume/Sherif_Morsi_Resume.pdf"', "the resume")):
     if needed not in front:
         errors.append(f"index.html is missing {what}")
+if "I read what moves the world's markets and code the research myself" not in front:
+    errors.append("index.html hero must state the positioning in one line")
+import live_desk as _live  # noqa: E402
+_rows = _live.entries()
+_next = (projects.get("world-shock-lab", {}).get("stats", {}).get("nextDecision") or {}).get("display", "")
+_committed = _live.forecast_committed(_rows, _next)
+_last = _live.last_scored(_rows)
+if _live.forecasts(_rows) or _live.scores(_rows):
+    if 'id="watching"' not in front:
+        errors.append("index.html must include What I'm watching: the live feed is committed")
+else:
+    if 'id="watching"' in front:
+        errors.append("index.html must omit What I'm watching when the live feed has no forecast and no score")
+if _committed:
+    if "Next scheduled decision" not in front or _next not in front:
+        errors.append("index.html should name the next decision: a forecast for it is committed")
+else:
+    if "Next live forecasts" in front or "Next scheduled decision" in front:
+        errors.append("index.html must not call a decision next when no forecast is committed for it")
+    if _next and _next in front:
+        errors.append(f"index.html shows {_next}, but no forecast is committed for that decision")
+    if _last and _last not in front:
+        errors.append("index.html must show the last scored decision when no later forecast is committed")
+_proxy = _live.fomc_proxy_bp(_rows)
+if _proxy is not None and _live.format_bp(_proxy) not in front:
+    errors.append(f"index.html must show the committed Fed proxy {_live.format_bp(_proxy)}")
 for gone in ("data-story=", 'id="explore"', "data-statement"):
     if gone in front:
         errors.append(f"index.html holds {gone}: the chapters and the charts belong on voyage.html")

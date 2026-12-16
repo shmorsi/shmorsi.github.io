@@ -159,29 +159,26 @@ def check_step(m: dict, verbose: bool) -> list[str]:
 
 HOME_MEASURE = """() => {
   const r = (el) => { const b = el.getBoundingClientRect(); return {t: b.top, b: b.bottom, l: b.left, r: b.right}; };
-  return {top: document.querySelector('.top').getBoundingClientRect().bottom, title: r(document.querySelector('#hero-title')),
-          actions: r(document.querySelector('.hero .actions')), clock: document.querySelector('.countdown').offsetParent ? r(document.querySelector('.countdown')) : null,
-          copies: [...document.querySelectorAll('.m-copy')].map((m) => ({id: m.closest('.mission').id, h: m.getBoundingClientRect().height,
-                   w: m.getBoundingClientRect().right}))};
+  return {top: document.querySelector('.top').getBoundingClientRect().bottom,
+          title: r(document.querySelector('#hero-title')),
+          resume: r(document.querySelector('.resume')),
+          rows: [...document.querySelectorAll('.study')].map((m) => ({id: m.id, r: m.getBoundingClientRect().right}))};
 }"""
 
 
 def check_home(page, base: str, w: int, h: int) -> list[str]:
-    """The home page's opening fits its screen: the name under the header, the buttons on screen and clear of the countdown."""
+    """The home page: the positioning line clears the header, the resume link is on screen, nothing runs off the side."""
     out: list[str] = []
     page.goto(f"{base}/", wait_until="load")
-    page.wait_for_timeout(1600)
+    page.wait_for_timeout(400)
     m = page.evaluate(HOME_MEASURE)
     if m["title"]["t"] < m["top"] - TOL:
-        out.append(f"home: the name runs {m['top'] - m['title']['t']:.0f}px under the header")
-    if h >= 560:
-        if m["actions"]["b"] > h + TOL:
-            out.append(f"home: the opening's buttons end {m['actions']['b'] - h:.0f}px below the first screen")
-        if m["clock"] and m["clock"]["t"] < m["actions"]["b"] - TOL:  # on a short laptop the countdown is hidden (it is under Contact too)
-            out.append(f"home: the countdown overlaps the buttons by {m['actions']['b'] - m['clock']['t']:.0f}px")
-    for c in m["copies"]:
-        if c["w"] > w + TOL:
-            out.append(f"home: {c['id']} runs {c['w'] - w:.0f}px off the right edge")
+        out.append(f"home: the positioning line runs {m['top'] - m['title']['t']:.0f}px under the header")
+    if m["resume"]["t"] < -TOL or m["resume"]["b"] > h + TOL or m["resume"]["r"] > w + TOL:
+        out.append("home: the resume link is off the first screen")
+    for c in m["rows"]:
+        if c["r"] > w + TOL:
+            out.append(f"home: {c['id']} runs {c['r'] - w:.0f}px off the right edge")
     over = page.evaluate("() => document.documentElement.scrollWidth - innerWidth")
     if over > 1:
         out.append(f"the home page scrolls sideways by {over}px")

@@ -20,6 +20,8 @@ import json
 import re
 from pathlib import Path
 
+import live_desk
+
 ROOT = Path(__file__).resolve().parents[1]
 e = html.escape
 
@@ -27,6 +29,25 @@ ROLE = {"deep-portfolio-constructor": "The engine", "pension-lab": "The promise"
         "tsfm": "The navigator", "aurvane": "The shield"}
 KIND = {"deep-portfolio-constructor": "dpc", "pension-lab": "pension", "world-shock-lab": "wsl", "tsfm": "tsfm", "aurvane": "aurvane"}
 TINT = {"deep-portfolio-constructor": "ice", "pension-lab": "amber", "world-shock-lab": "teal", "tsfm": "violet", "aurvane": "rose"}
+
+
+def _forecast_committed(P: dict) -> bool:
+    nxt = P["world-shock-lab"]["stats"]["nextDecision"]["display"]
+    return live_desk.forecast_committed(live_desk.entries(), nxt)
+
+
+def _next_date(P: dict) -> str:
+    """The drawing counts days only toward a decision that has a committed forecast."""
+    if not _forecast_committed(P):
+        return ""
+    return P["world-shock-lab"]["stats"]["nextDecision"]["display"]
+
+
+def _forecast_line(P: dict) -> str:
+    ws = "world-shock-lab"
+    if _forecast_committed(P):
+        return f'<span data-sky-next>The next forecast is for {_b(P, ws, "nextDecision")}.</span>'
+    return f'<span data-sky-next>The last scored forecasts are the decisions of {_b(P, ws, "forecastDecision")}.</span>'
 
 
 def _num(text: str) -> float:
@@ -70,7 +91,7 @@ def data(P: dict) -> dict:
                 "from": w["dates"][0][:4], "to": w["dates"][-1][:4]},
         # Where each simulated plan stands after 20 years (its funded ratio), the same futures under two policies.
         "pension": {"learned": [round(p[-1], 3) for p in fans["Learned policy"]], "glide": [round(p[-1], 3) for p in fans["Glide path"]]},
-        "wsl": {"next": P["world-shock-lab"]["stats"]["nextDecision"]["display"], "w": land["width"], "h": land["height"], "bits": land["bits"]},
+        "wsl": {"next": _next_date(P), "w": land["width"], "h": land["height"], "bits": land["bits"]},
         "tsfm": {"ratio": _num(P["tsfm"]["stats"]["patchTest"]["display"]), "lo": float(ci.group(1)), "hi": float(ci.group(2))},
         "aurvane": {"attacks": attacks},
     }
@@ -93,7 +114,7 @@ def cards(P: dict, status) -> dict:
         ws: ("tsxFed",
              f'A 10 bp Fed surprise, on Canadian stocks that day. {_b(P, ws, "replications")} published findings replicated; '
              f'{_b(P, ws, "liveInside90")} live forecasts inside their 90% band.',
-             f'Lit where the sun is right now. The wave leaves Washington. <span data-sky-next>The next forecast is for {_b(P, ws, "nextDecision")}.</span>'),
+             "Lit where the sun is right now. The wave leaves Washington. " + _forecast_line(P)),
         ts: ("patchTest",
              f'Forecast error against the standard method, on tests it had never seen. '
              f'{_b(P, ts, "flagged")} series that overlap the benchmark were found and removed first.',
