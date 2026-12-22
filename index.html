@@ -3,312 +3,503 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sherif Morsi | Global Macro, Geopolitical Risk &amp; Institutional Portfolio Research</title>
-  <meta name="description" content="Sherif Morsi: investment researcher with a computer science background, focused on global macroeconomics, monetary policy, geopolitical risk, rates, equities, and institutional portfolio construction.">
+  <title>Sherif Morsi — Institutional Investment Research</title>
+  <meta name="description" content="Independent investment research by Sherif Morsi: global macro, Canadian cross-border transmission, North American rates, pension SAA, fundamental equities, M&A, LBOs, and quantitative ML systems.">
   <meta name="author" content="Sherif Morsi">
   <link rel="canonical" href="https://shmorsi.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sherif Morsi | Global Macro, Geopolitical Risk &amp; Institutional Portfolio Research">
-  <meta property="og:description" content="Independent institutional investment research in global macro, sovereign risk, pension SAA, North American rates, debt cycles, and fundamental equity &amp; software investing.">
+  <meta property="og:title" content="Sherif Morsi — Institutional Investment Research">
+  <meta property="og:description" content="Global macro, cross-border rates, pension allocation, fundamental equity &amp; LBO research, and quantitative ML systems built in code and verified on primary data.">
   <meta property="og:image" content="https://shmorsi.github.io/assets/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/institutional.css">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="index.html">Sherif Morsi<span>Investment Research</span></a>
+<div class="dateline">
+  <div class="wrap dateline-inner">
+    <span>Independent Investment Research &middot; Primary Data &amp; Reproducible Code</span>
+    <span>Montr&eacute;al &middot; Toronto &middot; London &middot; US East Coast &middot; Dec 2026</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="index.html">
+      <span class="wordmark-name">Sherif Morsi</span>
+      <span class="wordmark-sub">Investment Research</span>
+    </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#flagship">Flagship Research</a>
-      <a href="#quant">Portfolio &amp; AI Systems</a>
-      <a href="research.html">Full Research Index</a>
-      <a href="#experience">Background</a>
-      <a href="resume/Sherif_Morsi_Resume.pdf">Resume (PDF)</a>
-      <a href="#contact">Contact</a>
+      <a class="active" href="#research">Research (14)</a>
+      <a href="research.html">PDF Archive</a>
+      <a href="#background">Background</a>
+      <a href="https://github.com/shmorsi" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="resume/Sherif_Morsi_Resume.pdf">Resume PDF</a>
     </nav>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <p class="kicker">Global Macro · Monetary Policy · Geopolitical Risk · Institutional Portfolio Construction</p>
-    <h1>Independent Investment Research Built on Auditable Data and Pre-Registered Evidence.</h1>
-    <p class="lede">
-      I am an investment researcher with a Computer Science background at Concordia University and an incoming Artificial Intelligence Developer Intern at National Bank of Canada. Every study below opens with an explicit investment question, a stated view, sourced public data, key risks, and what would change the view.
-    </p>
-    <div class="avail-bar">
-      <strong>Availability:</strong> Seeking institutional investment internships starting <strong>May 2027 or later</strong> (Summer 2027, Fall 2027, Winter 2028) across Canada, London (UK), and the US East Coast.
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="research.html">Explore All Research</a>
-      <a class="btn btn-ghost" href="resume/Sherif_Morsi_Resume.pdf">Download Resume (PDF)</a>
-      <a class="btn btn-ghost" href="https://github.com/shmorsi">GitHub (14 Research Repos)</a>
-    </div>
-  </div>
-</section>
+<main>
 
-<section id="flagship">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Flagship Investment Research</h2>
-      <p>Ordered by institutional investing track: Macro, Geopolitics, Pensions/SAA, Rates, Debt Cycles &amp; Fundamental Equities</p>
-    </div>
-
-    <div class="grid">
-      <article class="card">
-        <div>
-          <p class="tag">Global Macro · Rates · S&amp;T</p>
-          <h3>1. Global Macro Shock Lab</h3>
-          <p>High-frequency identified Fed, Bank of Canada, and OPEC shocks across 53 global assets, replicating 11 of 13 published empirical findings with live scored policy forecasts.</p>
-          <div class="view"><strong>View:</strong> A 10 bp hawkish Fed surprise moves S&amp;P/TSX −1.10% vs. −0.19% for a same-size BoC surprise—Canadian risk books must hedge FOMC tail risk first.</div>
-        </div>
-        <div class="card-links">
-          <a href="projects/global-macro-shock-lab.html">Case Study</a>
-          <a href="shock-lab/">Live App</a>
-          <a href="https://github.com/shmorsi/global-macro-shock-lab">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <p class="tag">Global Macro · Innovation · GDP &amp; r*</p>
-          <h3>2. Robots, Compute and r* (AI &amp; Robotics Productivity)</h3>
-          <p>11-page pre-registered macro paper on AI capex, industrial robotics, US–Canada–China productivity divergence, power constraints, and the neutral rate (41 FRED series).</p>
-          <div class="view"><strong>View:</strong> The AI productivity boom is real and American (+2.25%/yr LP), but 10Y UST (4.86%) already prices ~4.0% r*; favour US 2s10s steepeners and structural long USD/CAD.</div>
-        </div>
-        <div class="card-links">
-          <a href="research/macro-paper/AI_Robotics_Productivity_Neutral_Rate.pdf">Paper (PDF, 11 pp)</a>
-          <a href="research/macro-paper/">Summary</a>
-          <a href="https://github.com/shmorsi/global-macro-research/tree/main/ai-robotics-neutral-rate">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <p class="tag">Global Macro · Canada Cross-Border Risk · FX &amp; Rates</p>
-          <h3>3. US Equity Downturn Transmission to Canada</h3>
-          <p>Empirical study across 5 US bear markets (2000–2022) and 1,342 weeks (FRED, BoC Valet, Yahoo Finance) quantifying TSX downside beta, CA→US export shocks, USD/CAD, household debt (99.6% GDP), and BoC cuts.</p>
-          <div class="view"><strong>View:</strong> TSX downside beta jumps to 0.92 in US stress weeks (vs. 0.71 full-sample) while USD/CAD rose in 5/5 US bear markets (+8.2% to +32.0%); favour long GoC 10Y duration and structural long USD/CAD.</div>
-        </div>
-        <div class="card-links">
-          <a href="research/canada-downturn/US_Equity_Downturn_Canada_Transmission_Report.pdf">Report (PDF)</a>
-          <a href="https://github.com/shmorsi/global-macro-research/tree/main/us-equity-downturn-canada">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <p class="tag">Total Portfolio Management · Pensions · SAA</p>
-          <h3>4. Canadian Pension Fund 10-Year SAA (C$100B IC Memo)</h3>
-          <p>Investment Committee recommendation for a hypothetical C$100B Canadian DB plan anchored to live BoC/FRED yields, Euler risk budgeting, FX hedging, and 4-regime liquidity stress.</p>
-          <div class="view"><strong>View:</strong> 8-asset Maple-8 SAA lifts expected return to 7.15% at 9.02% vol (0.52 Sharpe vs. 0.38 for 65/35) with a 50% USD equity hedge to cap FX margin calls.</div>
-        </div>
-        <div class="card-links">
-          <a href="research/pension-saa/Canadian_Pension_SAA_IC_Memo.pdf">IC Memo (PDF)</a>
-          <a href="https://github.com/shmorsi/pensions-rates-and-credit-research/tree/main/canadian-pension-saa">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <p class="tag">Rates · Fixed Income · Treasury &amp; Risk</p>
-          <h3>5. North American Rates &amp; Credit Lab</h3>
-          <p>Diebold–Li Nelson–Siegel fits (mean RMSE 2.87 bps GoC, 1.75 bps UST), PCA (>98.6% variance), BoC–Fed FX regression, and 4 causal walk-forward backtests across 2015–2026.</p>
-          <div class="view"><strong>View:</strong> GoC 2s10s steepeners (0.42 Sharpe) and US HY drawdown overlays (−3.08% vs. −6.38% DD) add value net of costs; high-turnover IG timing underperforms buy-and-hold.</div>
-        </div>
-        <div class="card-links">
-          <a href="research/rates/North_American_Rates_Credit_Research_Note.pdf">Research Note (PDF)</a>
-          <a href="https://github.com/shmorsi/pensions-rates-and-credit-research/tree/main/north-american-rates-credit-lab">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <p class="tag">Global Macro · Debt Cycles · Macro Letters</p>
-          <h3>6. Big Debt Cycles (1950–2026) &amp; Macro Letters</h3>
-          <p>75-year empirical test of Ray Dalio's debt-cycle framework (g − r) on live FRED/BIS data, 73-year Moody's Baa–10Y credit cycle percentiles, and two dated Dec 2026 Macro Letters.</p>
-          <div class="view"><strong>View:</strong> US sovereign fiscal dominance (121.5% Debt/GDP, g − r +1.03 pp) contrasts with Canada's 218.2% private credit overhang; position for US steepeners &amp; quality over HY beta.</div>
-        </div>
-        <div class="card-links">
-          <a href="research/debt-cycles/Big_Debt_Cycles_and_Macro_Letters.pdf">Report &amp; Letters (PDF)</a>
-          <a href="https://github.com/shmorsi/global-macro-research/tree/main/big-debt-cycles-macro-letters">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <p class="tag">Equity Research · Banking · Capital Markets</p>
-          <h3>7. Royal Bank of Canada (RY) Initiation</h3>
-          <p>10-page sell-side equity initiation backed by a live-formula Excel model, verified cell-by-cell against Python, linking BoC policy, GoC yields, and unemployment to NII, PCL, CET1, and EPS.</p>
-          <div class="view"><strong>View:</strong> BUY, C$292 PT (+16.9% total return) via DDM, residual income &amp; Big Six comps; Severe Downside Stress C$193.70 (−24.4%) under combined recession &amp; ROE de-rating.</div>
-        </div>
-        <div class="card-links">
-          <a href="research/rbc/RBC_Initiation_Sherif_Morsi.pdf">Report (PDF, 10 pp)</a>
-          <a href="research/rbc/">Summary</a>
-          <a href="https://github.com/shmorsi/equities-ma-and-lbo-research/tree/main/rbc-equity-research">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <p class="tag">Software Investing · Equity · IB &amp; Strategy</p>
-          <h3>8. ServiceNow (NYSE: NOW): True Owner-Earnings DCF</h3>
-          <p>Enterprise AI workflow strategy &amp; 10-year DCF built on live audited SEC EDGAR 10-K filings (FY2019–FY2025) contrasting True Economic FCF (ex-SBC) against headline FCF.</p>
-          <div class="view"><strong>View:</strong> BUY / Accumulate at $78.59 ($83.02B market EV, Dec 21, 2026)—trading 35.4% below Base intrinsic EV ($128.5B ex-SBC at 9.70% WACC; +60.7% per-share upside, −12.7% Bear downside).</div>
-        </div>
-        <div class="card-links">
-          <a href="research/servicenow/ServiceNow_Software_Investing_Initiation.pdf">Report (PDF)</a>
-          <a href="https://github.com/shmorsi/equities-ma-and-lbo-research/tree/main/servicenow-software-investing">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <p class="tag">IB M&amp;A · Corporate Strategy · Equities</p>
-          <h3>9. Capital One / Discover (US$35.3B): M&amp;A &amp; Payments Strategy</h3>
-          <p>All-stock M&amp;A accretion/dilution model, vertical-integration payments strategy case, and 4&times;4 credit/synergy valuation built on live audited SEC EDGAR 10-K filings (COF &amp; DFS) and Form 8-K Ex. 99.2.</p>
-          <div class="view"><strong>View:</strong> BUY NYSE: COF ($208 Base TP at 12.5x Base 2027E EPS of $16.67, +22.3% vs. $170.37 Dec 21 close / 10.2x)—85% of $2.7B synergies and closed-loop network integration.</div>
-        </div>
-        <div class="card-links">
-          <a href="research/cof-discover/Capital_One_Discover_MA_Strategy_Memo.pdf">Deal Memo (PDF)</a>
-          <a href="https://github.com/shmorsi/equities-ma-and-lbo-research/tree/main/capital-one-discover-ma">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <p class="tag">Private Equity · Private Credit · IB LBO</p>
-          <h3>10. Smartsheet (US$8.4B): Take-Private LBO IC Memo</h3>
-          <p>Leveraged buyout IC memo on Blackstone &amp; Vista Equity Partners' US$8.4B ($56.50/sh) take-private using audited SEC EDGAR 10-Ks (FY21–FY24), Sources &amp; Uses, 5-year de-leveraging, and credit stress testing.</p>
-          <div class="view"><strong>View:</strong> Qualified preference for Senior Private Credit (34.5% LTV, illustrative SOFR+625 bps) over sponsor equity at $8.4B entry (Base 1.59x MOIC / 9.7% IRR under 61% equity capitalization, after funding the $68.3M Base Year-1 cash shortfall with the $300M revolver).</div>
-        </div>
-        <div class="card-links">
-          <a href="research/smartsheet-lbo/Smartsheet_LBO_IC_Memo.pdf">IC Memo (PDF)</a>
-          <a href="https://github.com/shmorsi/equities-ma-and-lbo-research/tree/main/smartsheet-take-private-lbo">GitHub</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="quant" style="background:#eef2f7;">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Quantitative Portfolio Systems &amp; Applied AI</h2>
-      <p>Systematic allocation, Pension LDI &amp; LBO models, probabilistic forecasting, and bank AI model-risk controls</p>
-    </div>
-    <div class="grid">
-      <article class="card quant">
-        <div>
-          <p class="tag">Systematic PM · Pension ALM · LBO &amp; Private Credit</p>
-          <h3>Deep Learning Portfolio Optimizer &amp; Institutional Toolkit</h3>
-          <p>Pre-registered PyTorch allocator since 1960 ($1 → $1,368 vs. $929 market, Newey–West t = 1.40: honest null), Pension LDI lab, Brinson SQL attribution, and Python-verified Pension &amp; LBO/Private Credit Excel models.</p>
-        </div>
-        <div class="card-links">
-          <a href="projects/deep-portfolio-constructor.html">Portfolio Study</a>
-          <a href="projects/pension-lab.html">Pension ALM</a>
-          <a href="projects/toolkit.html">Toolkit</a>
-          <a href="https://github.com/shmorsi/deep-learning-portfolio-optimizer">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card quant">
-        <div>
-          <p class="tag">AI Labs · Quant Volatility · ML Research</p>
-          <h3>Time-Series Foundation Model</h3>
-          <p>10.1M-parameter decoder-only transformer trained from scratch in PyTorch: zero-shot GIFT-Eval CRPS 0.688× AutoARIMA; HAR-RV volatility 0.755× a random walk.</p>
-        </div>
-        <div class="card-links">
-          <a href="projects/tsfm.html">Case Study</a>
-          <a href="https://github.com/shmorsi/time-series-foundation-model">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card quant">
-        <div>
-          <p class="tag">Risk Analytics · Wealth Tech · Team Datathon</p>
-          <h3>Portfolio Risk Dashboard (ÉPICENTRE)</h3>
-          <p>Team entry at PolyFinances AlphaForge AI Datathon 2026: ETF look-through, position risk attribution, drawdown limits, and historical order replay on FastAPI and AWS Bedrock.</p>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/shmorsi/portfolio-risk-dashboard">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card quant">
-        <div>
-          <p class="tag">Banking AI · Model Risk · AI Safety</p>
-          <h3>LLM Agent Prompt-Injection Defense (Aurvane)</h3>
-          <p>Ed25519-signed spending and counterparty limits for bank AI agents: AgentDojo benchmark attacks fell from 97.5% to 13.0% with hash-chained audit logs.</p>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/shmorsi/llm-agent-prompt-injection-defense">GitHub</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Background &amp; Research Standards</h2>
-      <p>Experience, education, and how every study is audited</p>
-    </div>
-    <div class="two-col">
-      <div class="panel">
-        <h3>Experience &amp; Education</h3>
-        <div class="exp-item">
-          <div class="exp-top"><span>National Bank of Canada (Direct Brokerage)</span><span>Jan 2027 – May 2027</span></div>
-          <div class="exp-sub">Incoming Artificial Intelligence Developer Intern · Montréal, QC — Building investor AI agents on AWS, Amazon Bedrock, and AgentCore.</div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-top"><span>Nokia × Orange Egypt</span><span>Aug 2026 – Sep 2026</span></div>
-          <div class="exp-sub">AI &amp; Machine Learning Intern · Cairo — PyTorch 5G telemetry energy-demand forecasting for O-RAN closed-loop optimization.</div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-top"><span>Qatar National Bank (QNB)</span><span>Aug 2025 – Sep 2025</span></div>
-          <div class="exp-sub">Credit Analyst Job Shadow · Cairo — SME probability of default (PD), IFRS 9 expected credit loss (ECL), financial spreading, and Excel/VBA models.</div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-top"><span>Concordia University — B.Comp.Sc.</span><span>May 2023 – May 2028 (est.)</span></div>
-          <div class="exp-sub">Montréal, QC · Member, QUARCC (Quantitative Research and Competitions Club) · English (native), Arabic (native), French (beginner).</div>
+  <!-- Broadsheet Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Global Macro &middot; Equities &middot; Pensions &middot; Rates &middot; Quantitative ML</p>
+        <h1>Institutional investment research, built in code and grounded in primary data.</h1>
+        <p class="hero-lead">
+          Fourteen reproducible monographs, live-formula valuation models, and pre-registered empirical systems spanning central-bank transmission, Canadian macroeconomics, sovereign yield curves, pension asset-liability management, fundamental equities, M&amp;A, and deep learning.
+        </p>
+        <p class="hero-meta">
+          Computer Science undergraduate at Concordia University (Expected May 2028) and incoming AI Developer Intern at National Bank of Canada (Jan&ndash;May 2027). Previously AI/ML Intern at Nokia &times; Orange Egypt and Credit Analyst Job Shadow at Qatar National Bank.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="research/canada-downturn/US_Equity_Downturn_Canada_Transmission_Report.pdf">Latest Report: US Downturn &rarr; Canada</a>
+          <a class="btn-secondary" href="research.html">Browse PDF Archive</a>
         </div>
       </div>
 
-      <div class="panel">
-        <h3>Research Discipline</h3>
-        <div class="exp-item">
-          <div class="exp-top"><span>1. Investment Question &amp; Conviction First</span></div>
-          <div class="exp-sub">Every paper states a clear view, market pricing, sizing, downside risk, and explicit invalidation triggers before presenting technical machinery.</div>
+      <aside class="ledger" aria-label="Selected Empirical Findings">
+        <div class="ledger-head">
+          <span class="ledger-title">Selected Empirical Findings</span>
+          <span class="ledger-sub">10 Public Repos &middot; 14 Projects</span>
         </div>
-        <div class="exp-item">
-          <div class="exp-top"><span>2. Auditable Live Public Data</span></div>
-          <div class="exp-sub">All figures trace to versioned API pulls from FRED, Bank of Canada Valet, World Bank WDI, SEC EDGAR 10-Ks, and Statistics Canada with provenance files.</div>
+        <table class="ledger-table">
+          <tbody>
+            <tr>
+              <td class="ledger-stat">0.71 &rarr; 0.92</td>
+              <td class="ledger-desc">S&amp;P/TSX weekly beta to S&amp;P 500 during US stress weeks; USD/CAD rose in 5/5 bear markets (<a href="research/canada-downturn/US_Equity_Downturn_Canada_Transmission_Report.pdf">Canada Study</a>)</td>
+            </tr>
+            <tr>
+              <td class="ledger-stat">C$292 PT</td>
+              <td class="ledger-desc">Royal Bank of Canada BUY initiation (+16.9% total return); PCL&ndash;unemployment R&sup2; = 0.78 (<a href="research/rbc/RBC_Initiation_Sherif_Morsi.pdf">RBC Report</a>)</td>
+            </tr>
+            <tr>
+              <td class="ledger-stat">&minus;1.10%</td>
+              <td class="ledger-desc">S&amp;P/TSX same-day response per +10 bp Fed surprise across 118 FOMC meetings (<a href="shock-lab/">Shock Lab</a>)</td>
+            </tr>
+            <tr>
+              <td class="ledger-stat">0.52 Sharpe</td>
+              <td class="ledger-desc">Canadian DB pension SAA (19.6% funded-ratio deficit tail vs 34.4% for 60/40) (<a href="research/pension-saa/Canadian_Pension_SAA_IC_Memo.pdf">Pension IC Memo</a>)</td>
+            </tr>
+            <tr>
+              <td class="ledger-stat">1.59x / 9.7%</td>
+              <td class="ledger-desc">Smartsheet $8.4B take-private LBO Base MOIC / IRR with live Excel waterfall (<a href="research/smartsheet-lbo/Smartsheet_LBO_IC_Memo.pdf">LBO Memo</a>)</td>
+            </tr>
+            <tr>
+              <td class="ledger-stat">0.688&times;</td>
+              <td class="ledger-desc">10.1M-param PyTorch time-series transformer zero-shot CRPS vs AutoARIMA on GIFT-Eval (<a href="projects/tsfm.html">TSFM</a>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Lead Monograph Spotlight -->
+  <section class="feature-band" aria-label="Featured Monograph">
+    <div class="wrap feature-grid">
+      <div>
+        <p class="feature-kicker">Featured Monograph &middot; December 2026 &middot; North American Macro</p>
+        <h2>How Would a Downturn in the US Stock Market Affect Canada?</h2>
+        <p>
+          Across five US equity bear markets since 2000 and 1,342 weekly observations (FRED, Bank of Canada Valet, Yahoo Finance), the S&amp;P/TSX cushions valuation-only sell-offs (2022: &minus;14.3% vs S&amp;P 500 &minus;25.4%) but amplifies earnings and commodity recessions (0.83x&ndash;1.45x capture). Entering 2027 with Canadian household debt 32.6 pp above the US and 65.4% of goods exports bound for the US, the cleanest defensive expressions are long GoC 10-year duration and structural long USD/CAD.
+        </p>
+        <div class="feature-links">
+          <a class="text-link" href="research/canada-downturn/US_Equity_Downturn_Canada_Transmission_Report.pdf">Read 3-Page Report (PDF)</a>
+          <a class="text-link" href="https://github.com/shmorsi/global-macro-research/tree/main/us-equity-downturn-canada" target="_blank" rel="noopener">Data &amp; Code (GitHub)</a>
         </div>
-        <div class="exp-item">
-          <div class="exp-top"><span>3. Pre-Registration &amp; Honest Nulls</span></div>
-          <div class="exp-sub">Null and negative results—such as the 1960–2026 deep portfolio t = 1.40, failed r*-to-LP regression, and IG overlay turnover drag—are reported verbatim.</div>
+      </div>
+
+      <div class="kpi-matrix">
+        <div class="kpi-cell">
+          <div class="kpi-val">5 / 5</div>
+          <div class="kpi-lbl">US bear markets where USD/CAD rose (+8.2% to +32.0%)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-val">65.4%</div>
+          <div class="kpi-lbl">Canadian goods exports bound for the US (LTM, FRED)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-val">99.6%</div>
+          <div class="kpi-lbl">Canada household debt-to-GDP vs 67.0% in the US</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-val">0.75</div>
+          <div class="kpi-lbl">Weekly GoC 10Y yield beta to US Treasury 10Y changes</div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer id="contact">
+  <!-- Complete Track-Filtered Research Dossier Index -->
+  <section class="section" id="research">
+    <div class="wrap">
+      <div class="section-header">
+        <h2>Research Dossiers &amp; Systems</h2>
+        <span class="section-note" id="dossier-count">Showing 14 of 14 projects across 8 project repositories</span>
+      </div>
+
+      <div class="track-bar" role="tablist" aria-label="Filter projects by career track">
+        <button class="track-btn active" data-track="all" type="button">All Tracks<span>14</span></button>
+        <button class="track-btn" data-track="macro" type="button">Global Macro &amp; Canada<span>4</span></button>
+        <button class="track-btn" data-track="equities" type="button">Equities &amp; Capital Markets<span>3</span></button>
+        <button class="track-btn" data-track="pensions" type="button">Pensions &amp; Private Markets<span>3</span></button>
+        <button class="track-btn" data-track="rates" type="button">Rates, Treasury &amp; Risk<span>4</span></button>
+        <button class="track-btn" data-track="ib" type="button">IB, M&amp;A &amp; Strategy<span>3</span></button>
+        <button class="track-btn" data-track="quant" type="button">AI / ML &amp; Quant<span>4</span></button>
+      </div>
+
+      <ol class="dossier-list">
+
+        <!-- 01 -->
+        <li class="dossier-row" data-tracks="macro rates">
+          <div class="dossier-meta">
+            <span class="dossier-num">01</span>
+            <span class="dossier-track">Global Macro &middot; Canada</span>
+            <span class="dossier-date">Dec 2026 &middot; 3-page PDF</span>
+          </div>
+          <div class="dossier-body">
+            <h3>How Would a Downturn in the US Stock Market Affect Canada?</h3>
+            <p>Measures five historical US bear markets (2000&ndash;2022), weekly downside-beta asymmetry, trade and FX channels, GoC&ndash;UST yield pass-through, and three explicitly hypothetical 2027 recession scenarios.</p>
+            <p class="dossier-finding">Finding: TSX beta rises from 0.71 to 0.92 in US stress weeks; USD/CAD rose in 5/5 bear markets; favours long GoC 10Y duration and long USD/CAD.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="research/canada-downturn/US_Equity_Downturn_Canada_Transmission_Report.pdf">Read Report (PDF) &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/global-macro-research/tree/main/us-equity-downturn-canada" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 02 -->
+        <li class="dossier-row" data-tracks="macro rates quant">
+          <div class="dossier-meta">
+            <span class="dossier-num">02</span>
+            <span class="dossier-track">Global Macro &middot; Econometrics</span>
+            <span class="dossier-date">Oct&ndash;Dec 2026 &middot; 8-page Note</span>
+          </div>
+          <div class="dossier-body">
+            <h3>Global Macro Shock Lab &mdash; Fed, Bank of Canada &amp; OPEC</h3>
+            <p>High-frequency identified monetary and oil shocks across 53 assets using event studies, Rigobon&ndash;Sack heteroskedasticity, and Jord&agrave; local projections, paired with hybrid RAG over 438 central-bank statements and LoRA stance classification.</p>
+            <p class="dossier-finding">Finding: +10 bp Fed shock moves S&amp;P/TSX &minus;1.10%; BoC surprise &minus;0.19% (vs &minus;0.75% Rigobon&ndash;Sack); 10/11 live pre-decision forecasts inside 90% bands.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="shock-lab/">Open Live Lab &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/global-macro-shock-lab/blob/main/docs/RESEARCH_NOTE.pdf" target="_blank" rel="noopener">Research Note (PDF)</a>
+            <a class="action-link" href="https://github.com/shmorsi/global-macro-shock-lab" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 03 -->
+        <li class="dossier-row" data-tracks="macro rates">
+          <div class="dossier-meta">
+            <span class="dossier-num">03</span>
+            <span class="dossier-track">Global Macro &middot; Structural</span>
+            <span class="dossier-date">Dec 2026 &middot; 11-page Paper</span>
+          </div>
+          <div class="dossier-body">
+            <h3>AI, Robotics, Productivity &amp; the Neutral Interest Rate (r*)</h3>
+            <p>Structural macro monograph examining whether AI capital expenditure and automation lift real neutral rates through investment demand and TFP, or compress them via labour-income distribution and demographics.</p>
+            <p class="dossier-finding">Finding: Near-term capex surge dominates (r* +40 to +90 bp bias through 2028) before labour-share dynamics govern longer-horizon equilibrium.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="research/macro-paper/AI_Robotics_Productivity_Neutral_Rate.pdf">Read Paper (PDF) &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/global-macro-research/tree/main/ai-robotics-productivity-neutral-rate" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 04 -->
+        <li class="dossier-row" data-tracks="macro">
+          <div class="dossier-meta">
+            <span class="dossier-num">04</span>
+            <span class="dossier-track">Global Macro &middot; Sovereign</span>
+            <span class="dossier-date">Dec 2026 &middot; 4-page Monograph</span>
+          </div>
+          <div class="dossier-body">
+            <h3>Big Debt Cycles &amp; Macro Letters (1950&ndash;2025)</h3>
+            <p>Seventy-five-year empirical study of sovereign debt-to-GDP trajectories, real interest rates vs growth (r &minus; g), and fiscal adjustment regimes across the US, Canada, UK, and Japan.</p>
+            <p class="dossier-finding">Finding: Financial repression and nominal growth &mdash; not primary surpluses &mdash; drove most historical post-peak deleveraging episodes.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="research/debt-cycles/Big_Debt_Cycles_and_Macro_Letters.pdf">Read Monograph (PDF) &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/global-macro-research/tree/main/big-debt-cycles-macro-letters" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 05 -->
+        <li class="dossier-row" data-tracks="equities">
+          <div class="dossier-meta">
+            <span class="dossier-num">05</span>
+            <span class="dossier-track">Equities &middot; Canadian Banks</span>
+            <span class="dossier-date">Dec 2026 &middot; 10-page Report</span>
+          </div>
+          <div class="dossier-body">
+            <h3>Royal Bank of Canada (RY.TO) &mdash; Equity Research Initiation</h3>
+            <p>Sell-side-format BUY initiation blending three-stage DDM, Residual Income, and Big Six P/TBV&ndash;ROE comps at 8.00% cost of equity, backed by a live-formula Excel model linking BoC policy, GoC curves, and unemployment to NII, PCL, CET1, and EPS.</p>
+            <p class="dossier-finding">Finding: C$292 price target (+16.9% total return); PCL&ndash;unemployment regression (R&sup2; = 0.78) shows credit costs, not rates, drive earnings variance.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="research/rbc/RBC_Initiation_Sherif_Morsi.pdf">Read 10-Page PDF &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/equities-ma-and-lbo-research/blob/main/rbc-equity-research/model/RBC_Valuation_Model_Sherif_Morsi.xlsx" target="_blank" rel="noopener">Excel Model (.xlsx)</a>
+            <a class="action-link" href="https://github.com/shmorsi/equities-ma-and-lbo-research/tree/main/rbc-equity-research" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 06 -->
+        <li class="dossier-row" data-tracks="equities ib">
+          <div class="dossier-meta">
+            <span class="dossier-num">06</span>
+            <span class="dossier-track">Equities &middot; Enterprise Software</span>
+            <span class="dossier-date">Dec 2026 &middot; 3-page Initiation</span>
+          </div>
+          <div class="dossier-body">
+            <h3>ServiceNow (NOW) &mdash; Software Investing Initiation &amp; Strategy</h3>
+            <p>Fundamental enterprise-software initiation combining Rule-of-40 durability, subscription gross retention, SBC-adjusted free cash flow, and a three-scenario DCF with a structured strategic assessment of AI monetization vs seat compression.</p>
+            <p class="dossier-finding">Finding: Compounding workflow-platform moat with clear valuation discipline around SBC dilution and Pro Plus attach-rate risk.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="research/servicenow/ServiceNow_Software_Investing_Initiation.pdf">Read Initiation (PDF) &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/equities-ma-and-lbo-research/tree/main/servicenow-software-investing" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 07 -->
+        <li class="dossier-row" data-tracks="ib equities">
+          <div class="dossier-meta">
+            <span class="dossier-num">07</span>
+            <span class="dossier-track">IB &middot; M&amp;A &amp; Strategy</span>
+            <span class="dossier-date">Dec 2026 &middot; 3-page Memo</span>
+          </div>
+          <div class="dossier-body">
+            <h3>Capital One / Discover ($35.3B) &mdash; M&amp;A &amp; Strategy Memo</h3>
+            <p>Strategic and financial analysis of Capital One's all-stock acquisition of Discover Financial Services: vertical network integration, interchange economics, credit-loss cyclicality, EPS accretion/dilution, and strategic alternatives.</p>
+            <p class="dossier-finding">Finding: Closed-loop network optionality justifies strategic logic, but execution hinges on credit normalization and network acceptance investment.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="research/cof-discover/Capital_One_Discover_MA_Strategy_Memo.pdf">Read M&amp;A Memo (PDF) &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/equities-ma-and-lbo-research/tree/main/capital-one-discover-ma-strategy" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 08 -->
+        <li class="dossier-row" data-tracks="ib pensions">
+          <div class="dossier-meta">
+            <span class="dossier-num">08</span>
+            <span class="dossier-track">Private Equity &middot; LBO</span>
+            <span class="dossier-date">Dec 2026 &middot; 3-page IC Memo</span>
+          </div>
+          <div class="dossier-body">
+            <h3>Smartsheet ($8.4B Take-Private) &mdash; LBO IC Memo &amp; Excel Model</h3>
+            <p>Private equity investment-committee memo and live-formula Excel LBO model covering sources &amp; uses, debt schedule with explicit revolver draws and shortfall tracking, operating cases, and exit-multiple sensitivities.</p>
+            <p class="dossier-finding">Finding: Base Case 1.59x MOIC / 9.7% IRR (Upside 2.45x / 19.6%; Downside 0.33x / &minus;20.1%) &mdash; passes at Base only with disciplined deleveraging.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="research/smartsheet-lbo/Smartsheet_LBO_IC_Memo.pdf">Read IC Memo (PDF) &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/equities-ma-and-lbo-research/blob/main/smartsheet-lbo-ic-memo/outputs/Smartsheet_LBO_Model.xlsx" target="_blank" rel="noopener">Excel Model (.xlsx)</a>
+            <a class="action-link" href="https://github.com/shmorsi/equities-ma-and-lbo-research/tree/main/smartsheet-lbo-ic-memo" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 09 -->
+        <li class="dossier-row" data-tracks="pensions rates">
+          <div class="dossier-meta">
+            <span class="dossier-num">09</span>
+            <span class="dossier-track">Pensions &middot; Asset Allocation</span>
+            <span class="dossier-date">Dec 2026 &middot; 4-page IC Memo</span>
+          </div>
+          <div class="dossier-body">
+            <h3>Canadian DB Pension 10-Year Strategic Asset Allocation IC Memo</h3>
+            <p>Total-portfolio construction for a Maple-8-style Canadian defined-benefit pension plan across public equities, long GoC duration, infrastructure, private credit, and real estate under inflation and drawdown regimes.</p>
+            <p class="dossier-finding">Finding: Diversified SAA lifts Sharpe to 0.52 and cuts funded-ratio deficit tail probability to 19.6% vs 34.4% for a 60/40 benchmark.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="research/pension-saa/Canadian_Pension_SAA_IC_Memo.pdf">Read IC Memo (PDF) &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/pensions-rates-and-credit-research/tree/main/canadian-pension-saa-ic-memo" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 10 -->
+        <li class="dossier-row" data-tracks="rates quant">
+          <div class="dossier-meta">
+            <span class="dossier-num">10</span>
+            <span class="dossier-track">Rates &middot; Fixed Income &amp; Credit</span>
+            <span class="dossier-date">Dec 2026 &middot; 4-page Note</span>
+          </div>
+          <div class="dossier-body">
+            <h3>North American Sovereign Rates &amp; Credit Lab (2015&ndash;2026)</h3>
+            <p>Nelson&ndash;Siegel yield-curve fitting across 3,045 trading days and 17 Bank of Canada Valet &amp; FRED series, PCA factor decomposition, and walk-forward curve-steepener and duration-timing backtests.</p>
+            <p class="dossier-finding">Finding: Mean curve RMSE 2.87 bp (GoC) / 1.75 bp (UST); DV01-neutral GoC 2s10s 0.42 Sharpe (&minus;3.97% max DD vs &minus;19.11% static); UST 10Y timing +30.28% vs +10.83%.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="research/rates/North_American_Rates_Credit_Research_Note.pdf">Read Research Note (PDF) &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/pensions-rates-and-credit-research/tree/main/north-american-rates-credit-lab" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 11 -->
+        <li class="dossier-row" data-tracks="pensions quant">
+          <div class="dossier-meta">
+            <span class="dossier-num">11</span>
+            <span class="dossier-track">Portfolio Construction &middot; ALM</span>
+            <span class="dossier-date">Nov 2026 &middot; PyTorch / SQL</span>
+          </div>
+          <div class="dossier-body">
+            <h3>Deep Learning Portfolio Optimizer, Pension ALM &amp; Risk Analytics</h3>
+            <p>Differentiable PyTorch wealth-after-costs simulator across 30 US industries (1970&ndash;2026), pre-registered 60-year inflation-indexed pension LDI simulator (10,000 scenarios), factor risk models, Black&ndash;Litterman, and SQL Brinson&ndash;Fachler attribution.</p>
+            <p class="dossier-finding">Finding: 1.08%/yr active return at 2.5% tracking error (IR 0.43); differentiable pension policy cut simulated funding cost from $9.9 to $5.0 per $100 promised.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="projects/deep-portfolio-constructor.html">Portfolio Study &rarr;</a>
+            <a class="action-link" href="projects/pension-lab.html">Pension ALM Lab</a>
+            <a class="action-link" href="https://github.com/shmorsi/deep-learning-portfolio-optimizer" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 12 -->
+        <li class="dossier-row" data-tracks="quant">
+          <div class="dossier-meta">
+            <span class="dossier-num">12</span>
+            <span class="dossier-track">Quant ML &middot; Volatility</span>
+            <span class="dossier-date">Nov 2026 &middot; PyTorch / ONNX</span>
+          </div>
+          <div class="dossier-body">
+            <h3>Time-Series Foundation Model &amp; Realized-Volatility Study</h3>
+            <p>10.1M-parameter decoder-only PyTorch transformer pretrained from scratch on 443,258 series (after a leakage audit removing 801 benchmark series), evaluated zero-shot on GIFT-Eval and pre-registered against HAR-RV realized volatility, served via int8 ONNX Runtime.</p>
+            <p class="dossier-finding">Finding: Zero-shot CRPS 0.688&times; AutoARIMA (95% CI [0.624, 0.757]); int8 ONNX cuts single-series latency from 2.4 ms to 1.2 ms at equal accuracy.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="projects/tsfm.html">Read Technical Study &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/time-series-foundation-model" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 13 -->
+        <li class="dossier-row" data-tracks="quant">
+          <div class="dossier-meta">
+            <span class="dossier-num">13</span>
+            <span class="dossier-track">AI Systems &middot; Agent Security</span>
+            <span class="dossier-date">Oct 2026 &middot; Python / MCP</span>
+          </div>
+          <div class="dossier-body">
+            <h3>Aurvane &mdash; LLM Agent Prompt-Injection Defense &amp; Governance</h3>
+            <p>Cryptographic runtime trust layer for tool-using AI agents (Ed25519-signed mandates, four-stage authorization, hash-chained audit logs, MCP server) evaluated under pre-registered AgentDojo and multimodal Playwright attack suites.</p>
+            <p class="dossier-finding">Finding: Cut landed attacks on 629 AgentDojo cases from 97.5% to 13.0% and multimodal screenshot attacks from 30/30 to 7/30 (30/30 clean tasks preserved).</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="llm-agent-prompt-injection-defense/">Open Live Demo &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/llm-agent-prompt-injection-defense" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+        <!-- 14 -->
+        <li class="dossier-row" data-tracks="rates equities">
+          <div class="dossier-meta">
+            <span class="dossier-num">14</span>
+            <span class="dossier-track">Wealth &amp; Risk &middot; Team Datathon</span>
+            <span class="dossier-date">Nov 2026 &middot; AWS / FastAPI</span>
+          </div>
+          <div class="dossier-body">
+            <h3>&Eacute;PICENTRE &mdash; Institutional Portfolio Risk Dashboard</h3>
+            <p>Team datathon application aligning daily adjusted closes with Bank of Canada USD/CAD rates, ETF look-through holdings, drawdown-floor replay, and Claude on Amazon Bedrock with Guardrails deployed behind CloudFront.</p>
+            <p class="dossier-finding">Finding: Quantifies capital-vs-risk concentration (XIU carries 71% of modeled risk on 45% weight) with zero-hallucination validated tool calls.</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="action-link primary" href="portfolio-risk-dashboard/">Open Live Demo &rarr;</a>
+            <a class="action-link" href="https://github.com/shmorsi/portfolio-risk-dashboard" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- Experience & Credentials Ledger -->
+  <section class="section" id="background">
+    <div class="wrap">
+      <div class="section-header">
+        <h2>Experience &amp; Education</h2>
+        <span class="section-note">Canadian Permanent Resident &middot; English (Native) &middot; Arabic (Native) &middot; French (Beginner)</span>
+      </div>
+
+      <div class="exp-grid">
+        <div class="exp-col">
+          <div class="exp-date">Jan 2027 &ndash; May 2027</div>
+          <h3 class="exp-org">National Bank of Canada</h3>
+          <div class="exp-role">AI Developer Intern &middot; Direct Brokerage</div>
+          <p class="exp-desc">Incoming intern building investor-facing AI agents on AWS, Amazon Bedrock, and AgentCore with secure API and database integrations in Montr&eacute;al.</p>
+        </div>
+
+        <div class="exp-col">
+          <div class="exp-date">Aug 2026 &ndash; Sep 2026</div>
+          <h3 class="exp-org">Nokia &times; Orange Egypt</h3>
+          <div class="exp-role">AI &amp; Machine Learning Intern</div>
+          <p class="exp-desc">Built PyTorch energy-demand forecasts from 5G telemetry for O-RAN closed-loop automation (~20% projected RAN power reduction); trained in agentic AI on Bedrock.</p>
+        </div>
+
+        <div class="exp-col">
+          <div class="exp-date">Aug 2025 &ndash; Sep 2025</div>
+          <h3 class="exp-org">Qatar National Bank</h3>
+          <div class="exp-role">Credit Analyst Job Shadow</div>
+          <p class="exp-desc">Supported SME probability-of-default (PD) and IFRS 9 ECL credit-risk analysis, statement spreading, Python/SQL validation checks, and Excel DCF/bond/LCR models.</p>
+        </div>
+
+        <div class="exp-col">
+          <div class="exp-date">Expected May 2028</div>
+          <h3 class="exp-org">Concordia University</h3>
+          <div class="exp-role">Bachelor of Computer Science</div>
+          <p class="exp-desc">Montr&eacute;al, QC. Member of QUARCC (Quantitative Research &amp; Competitions Club). Available for internships May 2027+ and new-grad full-time roles May 2028+.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>
-      <strong>Sherif Morsi</strong> · Montréal / Toronto, Canada · Seeking investment internships starting May 2027 or later.
-    </div>
-    <div>
-      <a href="mailto:shmorsi@outlook.com">shmorsi@outlook.com</a> ·
-      <a href="resume/Sherif_Morsi_Resume.pdf">Resume (PDF)</a> ·
-      <a href="https://github.com/shmorsi">GitHub</a> ·
-      <a href="https://www.linkedin.com/in/sherifmorsi-ai/">LinkedIn</a>
+    <div>&copy; 2026 Sherif Morsi &middot; Independent Investment Research &middot; All code and primary-data pipelines public on GitHub.</div>
+    <div class="footer-links">
+      <a href="mailto:shmorsi@outlook.com">shmorsi@outlook.com</a>
+      <a href="https://linkedin.com/in/sherifmorsi-ai" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/shmorsi" target="_blank" rel="noopener">GitHub</a>
+      <a href="resume/Sherif_Morsi_Resume.pdf">Resume (PDF)</a>
+      <a href="research.html">PDF Archive</a>
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  const buttons = document.querySelectorAll(".track-btn");
+  const rows = document.querySelectorAll(".dossier-row");
+  const countEl = document.getElementById("dossier-count");
+
+  function filter(track) {
+    let visible = 0;
+    rows.forEach((row) => {
+      const tracks = (row.dataset.tracks || "").split(" ");
+      const show = track === "all" || tracks.includes(track);
+      row.classList.toggle("is-hidden", !show);
+      if (show) visible += 1;
+    });
+    if (countEl) {
+      countEl.textContent = track === "all"
+        ? "Showing 14 of 14 projects across 8 project repositories"
+        : "Showing " + visible + " of 14 projects in selected track";
+    }
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      filter(btn.dataset.track);
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
