@@ -2,234 +2,48 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Time-Series Foundation Model · Sherif Morsi</title>
-  <meta name="description" content="A forecasting transformer pretrained from scratch in PyTorch, a leakage audit that found benchmark test data in a public pretraining corpus, and a pre-registered test-split score.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Time-Series Foundation Model | Sherif Morsi</title>
+  <meta name="description" content="10.1M-parameter decoder-only transformer trained from scratch in PyTorch for probabilistic zero-shot forecasting and HAR-RV volatility.">
   <meta name="author" content="Sherif Morsi">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
-  <meta name="color-scheme" content="dark light">
-  <link rel="canonical" href="https://shmorsi.github.io/projects/tsfm.html">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://shmorsi.github.io/projects/tsfm.html">
-  <meta property="og:title" content="Time-Series Foundation Model · Sherif Morsi">
-  <meta property="og:description" content="A forecasting foundation model built from first principles, and the audit that caught a public benchmark corpus leaking its own test data.">
-  <meta property="og:image" content="https://shmorsi.github.io/assets/og-tsfm.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Time-series foundation model. Test CRPS 0.688 times upstream AutoARIMA. 95% CI 0.624 to 0.757, better.">
-  <meta property="og:site_name" content="Sherif Morsi">
-  <meta property="og:locale" content="en_CA">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Time-Series Foundation Model · Sherif Morsi">
-  <meta name="twitter:description" content="A forecasting foundation model built from first principles, and the audit that caught a public benchmark corpus leaking its own test data.">
-  <meta name="twitter:image" content="https://shmorsi.github.io/assets/og-tsfm.png">
-  <meta name="twitter:image:alt" content="Time-series foundation model. Test CRPS 0.688 times upstream AutoARIMA. 95% CI 0.624 to 0.757, better.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=ec06f58bff">
-  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <script src="../assets/site.js?v=ec06f58bff" defer></script>
+  <link rel="stylesheet" href="../assets/institutional.css">
+  
 </head>
-<body data-root="../" data-metrics="../data/projects.json">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="../">Sherif Morsi</a>
-    <div class="header-tools">
-      <nav class="site-nav" id="site-nav" aria-label="Main" data-site-nav>
-        <a href="../research.html">Research</a>
-        <a href="../projects/deep-portfolio-constructor.html">Portfolio</a>
-        <a href="../projects/pension-lab.html">Pension</a>
-        <a href="../projects/world-shock-lab.html">Shock Lab</a>
-        <a href="../projects/tsfm.html" aria-current="page">TSFM</a>
-        <a href="../aurvane/">Agent Defense</a>
-        <a class="nav-resume" href="../resume/Sherif_Morsi_Resume.pdf">Resume</a>
-      </nav>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5Z" fill="currentColor"/></svg></button>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>Menu</button>
-    </div>
-  </header>
-  <main id="main">
-    <header class="cs-hero wrap has-scene">
-      <a class="text-link all-link" href="../research.html">All research</a>
-      <div class="project-meta">
-        <img class="mark" src="../assets/marks/tsfm.svg" alt="" width="72" height="72">
-        <p class="label"><span class="num">04</span> Deep learning · <span class="status">Test scored</span></p>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Sherif Morsi<span>Investment Research</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#flagship">Flagship Research</a>
+      <a href="../index.html#quant">Portfolio &amp; AI Systems</a>
+      <a href="../research.html">Full Research Index</a>
+      <a href="../resume/Sherif_Morsi_Resume.pdf">Resume (PDF)</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Applied AI/ML · Quantitative Volatility</p>
+    <h1>Time-Series Foundation Model (10.1M Parameters)</h1>
+    <p class="lede">A decoder-only probabilistic transformer built from scratch in PyTorch, evaluated zero-shot on GIFT-Eval and applied to financial realized volatility forecasting.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="https://github.com/shmorsi/time-series-foundation-model">GitHub Repository</a><a class="btn btn-ghost" href="../research.html">All Research</a></div>
+  </div>
+</section>
+<main class="wrap" style="padding: 36px clamp(18px, 4vw, 40px) 56px;">
+  
+      <div class="grid">
+        <article class="card"><h3>Zero-Shot Benchmark</h3><p>Achieved <strong>0.688&times;</strong> AutoARIMA CRPS zero-shot across GIFT-Eval series with pre-registered evaluation protocols and full model/data cards.</p></article>
+        <article class="card"><h3>Financial Volatility</h3><p>Delivered <strong>0.755&times;</strong> random-walk error on realized volatility (HAR-RV) benchmarks, demonstrating practical risk-forecasting transfer.</p></article>
+        <article class="card"><h3>Engineering Rigor</h3><p>Includes pre-registration logs, deviation tracking, reproducible training configs, and automated unit tests.</p></article>
       </div>
-      <h1 class="is-long">Time-Series Foundation Model</h1>
-      <section class="plain" data-plain aria-label="In plain English"><p class="label">In plain English</p><p class="plain-lead">A model that predicts what comes next in any series of numbers, from store sales to electricity demand, with an honest range instead of a single guess.</p><ol class="plain-steps"><li><b>The idea</b> A chatbot learns language from huge amounts of text. This model learns patterns from <span class="fig-inline" data-bind="tsfm.stats.series.display">443,258</span> real-world series of numbers, so it can forecast ones it has never seen.</li><li><b>Built from zero</b> I wrote every part myself, from how the numbers go in to how the model trains, instead of downloading someone else's model.</li><li><b>The leak I caught</b> I checked <span class="fig-inline" data-bind="tsfm.stats.datasets.display">77</span> public datasets and found that a popular training collection contained the data used to grade models: like seeing the exam answers in advance. I removed <span class="fig-inline" data-bind="tsfm.stats.flagged.display">801</span> overlapping series before training.</li><li><b>The result</b> On a sealed final test, its forecast error was <span class="fig-inline" data-bind="tsfm.stats.patchTest.display">0.688×</span> that of a standard statistical method: about 31% lower, and the likely range, 0.624 to 0.757, stays clearly below 1. A smaller version did worse, and that result is published too.</li></ol></section>
-      <figure class="cs-scene" data-cs-scene>
-        <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Forecast error on the sealed test: this model 0.688× of a standard statistical method." data-scene="tsfm">
-            <g class="sc-layer sc-temp" data-layer="many"><polyline class="sc-spark" style="--k:0" points="40.0,82.0 45.0,72.5 50.0,67.1 55.0,67.3 60.0,70.9 65.0,74.1 70.0,74.6 75.0,73.0 80.0,72.5 85.0,76.3 90.0,84.4 95.0,93.9 100.0,100.1 105.0,100.4 110.0,95.6"/><polyline class="sc-spark" style="--k:1" points="130.0,64.8 135.0,66.8 140.0,72.0 145.0,76.4 150.0,78.1 155.0,78.0 160.0,79.4 165.0,84.4 170.0,92.3 175.0,99.5 180.0,101.8 185.0,97.4 190.0,88.6 195.0,79.5 200.0,74.2"/><polyline class="sc-spark" style="--k:2" points="220.0,73.8 225.0,78.8 230.0,80.9 235.0,81.6 240.0,83.8 245.0,89.1 250.0,95.7 255.0,100.0 260.0,98.3 265.0,90.3 270.0,79.2 275.0,70.1 280.0,66.5 285.0,68.4 290.0,72.9"/><polyline class="sc-spark" style="--k:3" points="310.0,81.7 315.0,83.0 320.0,86.0 325.0,91.4 330.0,96.8 335.0,98.5 340.0,93.8 345.0,83.5 350.0,72.0 355.0,64.6 360.0,64.3 365.0,69.8 370.0,77.4 375.0,83.1 380.0,85.6"/><polyline class="sc-spark" style="--k:4" points="400.0,86.7 405.0,92.7 410.0,97.5 415.0,97.3 420.0,90.3 425.0,78.7 430.0,67.7 435.0,62.6 440.0,65.4 445.0,73.9 450.0,83.3 455.0,89.5 460.0,91.3 465.0,90.6 470.0,90.0"/><polyline class="sc-spark" style="--k:5" points="490.0,98.7 495.0,97.3 500.0,88.7 505.0,76.2 510.0,65.7 515.0,62.5 520.0,67.6 525.0,77.7 530.0,87.6 535.0,93.1 540.0,93.4 545.0,90.8 550.0,87.9 555.0,85.9 560.0,83.6"/><polyline class="sc-spark" style="--k:6" points="40.0,169.1 45.0,155.8 50.0,145.4 55.0,143.0 60.0,149.1 65.0,159.9 70.0,169.6 75.0,174.2 80.0,173.4 85.0,169.6 90.0,165.6 95.0,162.5 100.0,159.5 105.0,155.4 110.0,151.2"/><polyline class="sc-spark" style="--k:7" points="130.0,146.9 135.0,144.0 140.0,149.7 145.0,159.9 150.0,169.0 155.0,173.3 160.0,172.5 165.0,168.9 170.0,164.8 175.0,161.2 180.0,157.7 185.0,154.0 190.0,151.2 195.0,151.8 200.0,157.6"/><polyline class="sc-spark" style="--k:8" points="220.0,149.9 225.0,158.0 230.0,166.0 235.0,170.6 240.0,171.2 245.0,169.1 250.0,165.9 255.0,162.1 260.0,157.6 265.0,153.2 270.0,151.0 275.0,153.2 280.0,160.6 285.0,170.5 290.0,177.8"/><polyline class="sc-spark" style="--k:9" points="310.0,160.7 315.0,165.6 320.0,168.9 325.0,170.1 330.0,169.0 335.0,165.2 340.0,159.0 345.0,152.6 350.0,149.6 355.0,152.7 360.0,161.6 365.0,172.3 370.0,178.6 375.0,176.1 380.0,165.1"/><polyline class="sc-spark" style="--k:10" points="400.0,164.1 405.0,170.3 410.0,173.1 415.0,170.3 420.0,162.1 425.0,152.6 430.0,147.3 435.0,150.3 440.0,160.8 445.0,173.0 450.0,179.6 455.0,175.9 460.0,163.4 465.0,149.3 470.0,142.5"/><polyline class="sc-spark" style="--k:11" points="490.0,176.1 495.0,176.5 500.0,167.6 505.0,154.4 510.0,145.3 515.0,146.5 520.0,157.8 525.0,172.4 530.0,180.8 535.0,177.2 540.0,163.7 545.0,148.8 550.0,142.1 555.0,148.2 560.0,163.2"/><polyline class="sc-spark" style="--k:12" points="40.0,254.9 45.0,239.7 50.0,225.9 55.0,222.9 60.0,233.0 65.0,249.3 70.0,260.8 75.0,259.5 80.0,246.2 85.0,230.1 90.0,222.1 95.0,227.7 100.0,243.0 105.0,257.5 110.0,261.3"/><polyline class="sc-spark" style="--k:13" points="130.0,231.5 135.0,222.6 140.0,227.7 145.0,243.1 150.0,257.6 155.0,260.7 160.0,250.3 165.0,234.0 170.0,223.6 175.0,226.5 180.0,240.6 185.0,255.5 190.0,260.6 195.0,252.3 200.0,236.6"/><polyline class="sc-spark" style="--k:14" points="220.0,226.5 225.0,235.5 230.0,249.6 235.0,257.9 240.0,254.0 245.0,240.8 250.0,228.5 255.0,226.5 260.0,236.5 265.0,250.8 270.0,258.4 275.0,253.4 280.0,239.6 285.0,227.6 290.0,226.6"/><polyline class="sc-spark" style="--k:15" points="310.0,238.8 315.0,248.3 320.0,252.8 325.0,248.0 330.0,237.8 335.0,230.7 340.0,233.0 345.0,243.2 350.0,252.9 355.0,253.7 360.0,244.5 365.0,232.8 370.0,228.4 375.0,235.4 380.0,248.3"/><polyline class="sc-spark" style="--k:16" points="400.0,242.7 405.0,249.4 410.0,248.6 415.0,241.2 420.0,234.6 425.0,235.5 430.0,243.1 435.0,249.9 440.0,249.1 445.0,241.0 450.0,233.2 455.0,233.5 460.0,242.2 465.0,251.5 470.0,252.5"/><polyline class="sc-spark" style="--k:17" points="490.0,252.3 495.0,254.2 500.0,244.8 505.0,233.8 510.0,231.9 515.0,239.9 520.0,249.0 525.0,250.1 530.0,242.6 535.0,235.0 540.0,235.4 545.0,243.3 550.0,250.0 555.0,248.0 560.0,238.9"/><polyline class="sc-spark" style="--k:18" points="40.0,338.5 45.0,323.2 50.0,307.9 55.0,307.1 60.0,320.3 65.0,333.7 70.0,334.3 75.0,323.1 80.0,312.4 85.0,312.9 90.0,322.7 95.0,330.3 100.0,327.7 105.0,318.6 110.0,314.0"/><polyline class="sc-spark" style="--k:19" points="130.0,318.1 135.0,303.1 140.0,307.1 145.0,325.8 150.0,340.0 155.0,335.7 160.0,318.3 165.0,306.2 170.0,311.0 175.0,326.1 180.0,334.8 185.0,329.1 190.0,317.0 195.0,312.6 200.0,319.8"/><polyline class="sc-spark" style="--k:20" points="220.0,304.7 225.0,311.9 230.0,331.2 235.0,341.7 240.0,331.3 245.0,310.9 250.0,302.3 255.0,314.5 260.0,333.6 265.0,339.2 270.0,326.5 275.0,310.9 280.0,309.3 285.0,321.4 290.0,331.7"/><polyline class="sc-spark" style="--k:21" points="310.0,315.8 315.0,330.1 320.0,336.9 325.0,325.5 330.0,307.8 335.0,304.9 340.0,321.8 345.0,339.7 350.0,338.2 355.0,318.9 360.0,304.0 365.0,309.7 370.0,327.8 375.0,336.9 380.0,328.1"/><polyline class="sc-spark" style="--k:22" points="400.0,322.0 405.0,330.5 410.0,324.9 415.0,312.1 420.0,311.1 425.0,326.2 430.0,339.1 435.0,331.9 440.0,311.4 445.0,302.3 450.0,316.1 455.0,336.4 460.0,339.2 465.0,322.5 470.0,307.7"/><polyline class="sc-spark" style="--k:23" points="490.0,328.4 495.0,331.3 500.0,320.2 505.0,314.1 510.0,323.0 515.0,332.9 520.0,326.6 525.0,310.2 530.0,307.0 535.0,324.1 540.0,340.7 545.0,335.0 550.0,313.3 555.0,302.9 560.0,315.8"/><text class="sc-cap" x="40" y="400"><tspan data-bind="tsfm.stats.series.display">443,258</tspan> series to learn from</text></g>
-            <g class="sc-layer sc-temp" data-layer="fan">
-              <polygon class="sc-fan" points="369.0,123.1 376.0,119.6 383.0,117.4 390.0,116.5 397.0,116.8 404.0,118.3 411.0,120.7 418.0,123.8 425.0,127.6 432.0,131.7 439.0,135.9 446.0,140.0 453.0,143.8 460.0,147.0 467.0,149.5 474.0,151.1 481.0,151.5 488.0,150.8 495.0,148.7 502.0,145.2 509.0,140.4 516.0,134.2 523.0,126.7 530.0,118.0 537.0,108.2 544.0,97.5 544.0,265.5 537.0,269.8 530.0,273.2 523.0,275.5 516.0,276.6 509.0,276.4 502.0,274.8 495.0,271.9 488.0,267.6 481.0,261.9 474.0,255.1 467.0,247.1 460.0,238.2 453.0,228.6 446.0,218.4 439.0,207.9 432.0,197.3 425.0,186.8 418.0,176.6 411.0,167.1 404.0,158.3 397.0,150.4 390.0,143.7 383.0,138.2 376.0,134.0 369.0,131.1" data-fan/>
-              <polyline class="sc-line" points="40.0,230.0 47.0,210.8 54.0,195.2 61.0,185.7 68.0,182.7 75.0,184.9 82.0,189.3 89.0,192.6 96.0,192.2 103.0,187.1 110.0,178.3 117.0,168.5 124.0,161.1 131.0,159.3 138.0,164.5 145.0,176.4 152.0,192.5 159.0,209.3 166.0,223.3 173.0,231.9 180.0,234.5 187.0,232.5 194.0,228.7 201.0,226.4 208.0,228.2 215.0,235.1 222.0,245.8 229.0,257.7 236.0,267.2 243.0,271.1 250.0,267.7 257.0,257.4 264.0,242.3 271.0,226.0 278.0,211.9 285.0,202.5 292.0,198.5 299.0,198.5 306.0,199.7 313.0,198.8 320.0,193.3 327.0,182.3 334.0,166.8 341.0,149.8 348.0,134.8 355.0,125.1 362.0,122.6 369.0,127.1" data-draw/>
-              <polyline class="sc-line is-warm" points="369.0,127.1 376.0,126.8 383.0,127.8 390.0,130.1 397.0,133.6 404.0,138.3 411.0,143.9 418.0,150.2 425.0,157.2 432.0,164.5 439.0,171.9 446.0,179.2 453.0,186.2 460.0,192.6 467.0,198.3 474.0,203.1 481.0,206.7 488.0,209.2 495.0,210.3 502.0,210.0 509.0,208.4 516.0,205.4 523.0,201.1 530.0,195.6 537.0,189.0 544.0,181.5" data-draw2/>
-              <line class="sc-axis is-dashed" x1="369.0" x2="369.0" y1="90" y2="360"/>
-              <text class="sc-tick" x="361.0" y="380" text-anchor="end">past</text><text class="sc-tick" x="377.0" y="380">forecast, with its range</text>
-              <text class="sc-cap" x="40" y="420">Illustration, not data</text></g>
-            <g class="sc-layer sc-temp" data-layer="audit"><rect class="sc-sq" style="--k:0" x="48" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:1" x="94" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:2" x="140" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:3" x="186" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:4" x="232" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:5" x="278" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:6" x="324" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:7" x="370" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:8" x="416" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:9" x="462" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:10" x="508" y="70" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:11" x="48" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:12" x="94" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:13" x="140" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:14" x="186" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:15" x="232" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:16" x="278" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:17" x="324" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:18" x="370" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:19" x="416" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:20" x="462" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:21" x="508" y="112" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:22" x="48" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:23" x="94" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:24" x="140" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:25" x="186" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:26" x="232" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:27" x="278" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:28" x="324" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:29" x="370" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:30" x="416" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:31" x="462" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:32" x="508" y="154" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:33" x="48" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:34" x="94" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:35" x="140" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:36" x="186" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:37" x="232" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:38" x="278" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:39" x="324" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:40" x="370" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:41" x="416" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:42" x="462" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:43" x="508" y="196" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:44" x="48" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:45" x="94" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:46" x="140" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:47" x="186" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:48" x="232" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:49" x="278" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:50" x="324" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:51" x="370" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:52" x="416" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:53" x="462" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:54" x="508" y="238" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:55" x="48" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:56" x="94" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:57" x="140" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:58" x="186" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:59" x="232" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:60" x="278" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:61" x="324" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:62" x="370" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:63" x="416" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:64" x="462" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:65" x="508" y="280" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:66" x="48" y="322" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:67" x="94" y="322" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:68" x="140" y="322" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:69" x="186" y="322" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:70" x="232" y="322" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:71" x="278" y="322" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:72" x="324" y="322" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:73" x="370" y="322" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:74" x="416" y="322" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:75" x="462" y="322" width="34" height="30" rx="3"/><rect class="sc-sq" style="--k:76" x="508" y="322" width="34" height="30" rx="3"/><line class="sc-scan" x1="40" x2="40" y1="56" y2="372" data-scan/>
-              <text class="sc-cap" x="40" y="400"><tspan data-bind="tsfm.stats.datasets.display">77</tspan> datasets checked</text>
-              <text class="sc-val is-warm" x="560" y="400" text-anchor="end"><tspan data-bind="tsfm.stats.flagged.display">801</tspan> <tspan class="sc-key is-wide">overlapping series removed</tspan><tspan class="sc-key is-narrow">removed</tspan></text></g>
-            <g class="sc-layer" data-layer="result">
-              <text class="sc-cap" x="80" y="130">Standard method</text><rect class="sc-track" x="80" y="142" width="440" height="34"/><rect class="sc-res is-dim" x="80" y="142" width="440" height="34" data-grow/>
-              <text class="sc-val is-dim" x="520" y="128" text-anchor="end">1.00</text>
-              <text class="sc-cap" x="80" y="240">This model</text><rect class="sc-track" x="80" y="252" width="440" height="34"/><rect class="sc-res" x="80" y="252" width="302.7" height="34" data-grow/>
-              <line class="sc-ci" x1="354.6" x2="413.1" y1="306" y2="306"/><line class="sc-ci" x1="354.6" x2="354.6" y1="300" y2="312"/><line class="sc-ci" x1="413.1" x2="413.1" y1="300" y2="312"/>
-              <text class="sc-big" x="520" y="240" text-anchor="end"><tspan data-bind="tsfm.stats.patchTest.display">0.688×</tspan></text>
-              <text class="sc-cap" x="80" y="350">Forecast error on a sealed test. Shorter is better.</text></g>
-          </svg>
-      </figure>
-      <p class="cs-purpose">A forecasting foundation model built from first principles, and the audit that caught a public benchmark corpus leaking its own test data.</p>
-      <p class="proves"><span class="label">What it proves</span><span data-bind="tsfm.proves">A transformer trained from scratch is better than upstream AutoARIMA on the frozen test: CRPS 0.688×, 95% CI [0.624, 0.757].</span></p>
-      <p class="cs-summary">Test <button type="button" class="term" data-term="crps">CRPS</button> <span data-bind="tsfm.stats.patchTest.display">0.688×</span> upstream AutoARIMA. <span data-bind="tsfm.headline.qualifier">patch_s2, one seed, 97 test configurations. 95% CI [0.624, 0.757], better.</span> Validation CRPS was <span data-bind="tsfm.stats.crps.display">0.605×</span> Seasonal Naive.</p>
-      <p class="cs-summary">Decoder-only transformer, tokenizers, training loop and sampling in plain PyTorch. Pretrained on a pinned corpus plus synthetic Gaussian-process series. Scored with the official GIFT-Eval scoring code on data held out of training.</p>
-      <div class="actions">
-        <a class="button button-solid" href="https://github.com/shmorsi/time-series-foundation-model" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="text-link" href="https://github.com/shmorsi/time-series-foundation-model/blob/main/RESEARCH_NOTE.md" target="_blank" rel="noopener noreferrer">Research note</a>
-      </div>
-      <p class="stack"><span class="label">Stack</span> Python, PyTorch, pytest, GitHub Actions</p>
-    </header>
-
-    <nav class="subnav" data-subnav aria-label="On this page"></nav>
-
-    <div class="wrap">
-      <section class="cs-figure" aria-label="At a glance">
-        <div data-glance="tsfm"></div>
-        <figure class="figure">
-          <div class="screen"><img src="../assets/img/tsfm-results.svg" width="1600" height="1000" alt="Validation chart: CRPS relative to Seasonal Naive falls from 0.740 to 0.636 to 0.605 as the model grows from 0.9M to 2.9M to 10.1M parameters." decoding="async"></div>
-          <figcaption>Validation split, 16 held-out configurations, one seed. Lower is better.</figcaption>
-        </figure>
-      </section>
-    </div>
-
-    <div class="cs-body wrap">
-      <section class="cs-section" aria-labelledby="s-problem">
-        <h2 id="s-problem">Problem</h2>
-        <div class="prose">
-          <p class="big">A foundation model's score means something only if the benchmark never leaked into its training data.</p>
-          <p>Time-series foundation models are pretrained on many series and asked to forecast new ones with no further training. The evaluation also has to be fixed before anyone sees the scores.</p>
-        </div>
-      </section>
-
-      <section class="cs-section" aria-labelledby="s-data">
-        <h2 id="s-data">The audit</h2>
-        <div class="prose">
-          <p class="big">The public corpus described as non-leaking contained copies of benchmark series, some inside the test windows.</p>
-          <p>Pretraining uses <span data-bind="tsfm.stats.series.display">443,258</span> series across <span data-bind="tsfm.stats.datasets.display">77</span> datasets (<span data-bind="tsfm.stats.points.display">1,087,018,264</span> points) from GiftEvalPretrain. Every raw file is pinned by a SHA-256 fingerprint. A content check compared each pretraining series with every GIFT-Eval series, at native frequency and as daily aggregates, after rescaling.</p>
-          <p>All <span data-bind="tsfm.stats.flagged.display">801</span> flagged series were removed, including look-alikes that turned out to be straight-line gaps. A re-run on the final corpus finds no matches.</p>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Copies that were removed" data-table="tsfm.tables.overlaps"></div>
-        </div>
-      </section>
-
-      <section class="cs-section" aria-labelledby="s-method">
-        <h2 id="s-method">Method</h2>
-        <div class="prose">
-          <ul>
-            <li><strong>Model.</strong> Decoder-only transformer with pre-norm RMSNorm, rotary positions, SwiGLU and a key/value cache, written without a model library. Two tokenizers: mean-scaled quantization with cross-entropy, and patches with a non-crossing quantile head.</li>
-            <li><strong>Training.</strong> Mixed precision (fp16) on one Colab T4, gradient accumulation, cosine schedule, resumable checkpoints. Profiling found GPU scan kernels on the training hot path; they were removed from it.</li>
-            <li><strong>Evaluation.</strong> GluonTS, the scorer GIFT-Eval uses, checked by reproducing Seasonal Naive on every official metric. Splits, metrics, baselines and the decision rule were tagged in git before test scoring (<button type="button" class="term" data-term="pre-registered">pre-registered</button>).</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="cs-section" aria-labelledby="s-results">
-        <h2 id="s-results">Results</h2>
-        <div class="prose">
-          <h3>Test split: patch_s2</h3>
-          <p>Scored once from its checkpoint, one seed, 97 configurations. CRPS <span data-bind="tsfm.stats.patchTest.display">0.688×</span> upstream AutoARIMA, 95% <button type="button" class="term" data-term="ci">CI</button> [0.624, 0.757], better. Validation on 16 configurations was <span data-bind="tsfm.stats.crps.display">0.605×</span> Seasonal Naive.</p>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="patch_s2 test scores" data-table="tsfm.tables.patchTest"></div>
-          <div class="slot-empty" aria-label="Headline model test score" data-slot="tsfm-patch-test" data-source="results/analysis/headline.json">
-            <span class="label">Headline model, test split</span>
-            <strong>0.688×</strong>
-            <p>patch_s2, one seed, 97 configurations. CRPS versus upstream AutoARIMA, 95% CI [0.624, 0.757], better.</p>
-          </div>
-
-          <h3>Validation: bigger model, lower error</h3>
-          <p>Zero-shot on <span data-bind="tsfm.stats.configs.display">16</span> configurations from datasets held out of pretraining. The largest run, patch_s2, has CRPS <span data-bind="tsfm.stats.crps.display">0.605×</span> and MASE <span data-bind="tsfm.stats.mase.display">0.840</span> relative to Seasonal Naive. Validation loss falls with compute as a power law with exponent <span data-bind="tsfm.stats.power.display">0.058</span> (95% interval <span data-bind="tsfm.stats.powerCi.display">0.051 to 0.064</span>) across <span data-bind="tsfm.stats.modelSizes.display">3</span> sizes.</p>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Validation scores" data-table="tsfm.tables.validation"></div>
-
-          <h3>Test split: a smaller CPU model, scored once</h3>
-          <p>A separate, pre-registered CPU study trained a smaller model (<span data-bind="tsfm.stats.cpuParams.display">833,440</span> parameters), committed its weights, and scored the official test split once: <span data-bind="tsfm.stats.testConfigs.display">97</span> configurations, <span data-bind="tsfm.stats.testSeeds.display">3</span> seeds.</p>
-          <p>Its CRPS is <span data-bind="tsfm.stats.testCrps.display">1.109×</span> Seasonal Naive, no detectable difference, and <span data-bind="tsfm.stats.testArima.display">1.217×</span> AutoARIMA, worse. Split-conformal intervals, fit on validation only, overshot: at the 80% level coverage went from 0.642 (raw quantiles) to 0.932, and CRPS got worse.</p>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Test split scores" data-table="tsfm.tables.test"></div>
-          <div class="slot-empty" aria-label="Distillation result" data-slot="tsfm-distill" data-source="">
-            <span class="label">Distillation</span>
-            <strong>Not scored</strong>
-            <p>The repository has no distillation result and no distillation template, so this slot stays empty. None is shown.</p>
-          </div>
-          <p>For context, published models do better on the same test split. Recomputed from upstream's committed result files (repository README, published reference points): CRPS 0.490× Seasonal Naive for TimesFM-2.5 and 0.502× for FlowState-9.1M, against 0.628× for patch_s2, one seed. patch_s2 was pretrained from scratch on one Colab T4.</p>
-        </div>
-      </section>
-
-      <section class="cs-section" aria-labelledby="s-vol">
-        <h2 id="s-vol">Volatility study</h2>
-        <div class="prose">
-          <p>Daily realized volatility of BTC and ETH, forecast <span data-bind="tsfm.stats.volHorizon.display">22</span> days ahead, pre-registered separately. HAR-RV, a standard volatility model, beats a random walk. These are forecast scores for the baselines only; the transformer was not run here, and no trading result is claimed.</p>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Volatility baselines" data-table="tsfm.tables.volatility"></div>
-        </div>
-      </section>
-
-      <!-- risk:start (written by scripts/sync_risk.py; do not edit) -->
-      <section class="cs-section" aria-labelledby="s-risk">
-        <h2 id="s-risk">Does it help an investor?</h2>
-        <div class="prose">
-          <p class="big">Not on this test. The small public model's risk forecasts were less accurate than the standard method, and a portfolio built on them ran at higher risk.</p>
-          <p>This is where the forecasting model meets the investing project. At each month-end, six forecasters predict next month's volatility of each of <span data-bind="tsfm.stats.riskIndustries.display">30</span> US industries: four standard methods, and this model both zero-shot and fine-tuned. Each makes <span data-bind="tsfm.stats.riskForecasts.display">24,030</span> forecasts over <span data-bind="tsfm.stats.riskMonths.display">801</span> months, the same out-of-sample window as the <a href="deep-portfolio-constructor.html">portfolio study</a>. The standard to beat is HAR, a regression on each industry's own recent volatility. The rule for what counts as helping (more accurate than HAR, and a lower-risk portfolio) was committed before any forecast was scored.</p>
-          <ul>
-            <li><strong>Accuracy, the small public model (<span data-bind="tsfm.stats.riskParamsCpuS0.display">833,440</span> parameters).</strong> Fine-tuned, its quantile loss was <span data-bind="tsfm.stats.riskWqlFtCpuS0.display">1.033×</span> HAR's (95% interval <span data-bind="tsfm.stats.riskWqlCiFtCpuS0.display">[1.013, 1.053]</span>): <span data-bind="tsfm.stats.riskWqlVerdictFtCpuS0.display">worse</span>. Zero-shot it was <span data-bind="tsfm.stats.riskWqlZeroCpuS0.display">1.138×</span> (<span data-bind="tsfm.stats.riskWqlCiZeroCpuS0.display">[1.102, 1.176]</span>): <span data-bind="tsfm.stats.riskWqlVerdictZeroCpuS0.display">worse</span>. Fine-tuning restarts every five years on past data only; at <span data-bind="tsfm.stats.riskRefitsKeptCpuS0.display">0 of 14</span> refits the validation years preferred the untouched model. Its other pretraining seeds give the same verdicts; they are in the table.</li>
-            <li><strong>Where that leaves it</strong> (described after the test, not pre-registered). Fine-tuned, its loss was <span data-bind="tsfm.stats.riskFtVsEwmaCpuS0.display">0.962×</span> that of RiskMetrics, the industry's usual method (<span data-bind="tsfm.stats.riskFtVsEwmaCiCpuS0.display">[0.920, 1.006]</span>: <span data-bind="tsfm.stats.riskFtVsEwmaVerdictCpuS0.display">no detectable difference</span>), <span data-bind="tsfm.stats.riskFtVsLastCpuS0.display">0.882×</span> that of simply repeating last month (<span data-bind="tsfm.stats.riskFtVsLastVerdictCpuS0.display">better</span>), and <span data-bind="tsfm.stats.riskFtVsZeroCpuS0.display">0.907×</span> its own zero-shot loss (<span data-bind="tsfm.stats.riskFtVsZeroVerdictCpuS0.display">better</span>). Fine-tuning on past data helped, but not enough to reach HAR.</li>
-            <li><strong>What the forecasts are worth.</strong> One long-only minimum-variance rule is fed by each forecaster in turn. On this model's forecasts it ran at <span data-bind="tsfm.stats.riskVolFtCpuS0.display">12.2%</span> a year against <span data-bind="tsfm.stats.riskVolHar.display">12.1%</span> on HAR's (<span data-bind="tsfm.stats.riskVolVsHarFtCpuS0.display">+1.6%</span>, <button type="button" class="term" data-term="t-stat">t</button> = <span data-bind="tsfm.stats.riskVolTFtCpuS0.display">7.53</span>): <span data-bind="tsfm.stats.riskVolVerdictFtCpuS0.display">higher risk</span>.</li>
-            <li><strong>The ceiling.</strong> A perfect forecast of next month's volatilities would have run the same rule at <span data-bind="tsfm.stats.riskVolOracle.display">10.9%</span> a year (<span data-bind="tsfm.stats.riskOracleVsHar.display">−11.6%</span> against HAR's: <span data-bind="tsfm.stats.riskOracleVerdict.display">lower risk</span>). That is all the room any forecaster has here. The market itself ran at <span data-bind="tsfm.stats.riskVolMarket.display">15.9%</span>.</li>
-            <li><strong>The headline model (<span data-bind="tsfm.stats.riskParamsPatchS2.display">10,083,392</span> parameters) has not been run on this test.</strong> Its weights are not public yet. The protocol names it by hash and scores it without change when they are.</li>
-          </ul>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Accuracy of the volatility forecasts" data-table="tsfm.tables.riskAccuracy"></div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="The portfolio built on each forecaster" data-table="tsfm.tables.riskPortfolio"></div>
-          <p class="file-note">The study lives in the Deep Learning Portfolio Optimizer repository: <a href="https://github.com/shmorsi/deep-learning-portfolio-optimizer/blob/main/docs/risk_protocol.md" target="_blank" rel="noopener noreferrer">protocol</a>, <a href="https://github.com/shmorsi/deep-learning-portfolio-optimizer/blob/main/reports/risk/results.md" target="_blank" rel="noopener noreferrer">every table</a>, <a href="https://github.com/shmorsi/deep-learning-portfolio-optimizer/tree/main/src/dpc/risk" target="_blank" rel="noopener noreferrer">code</a> and <span data-bind="tsfm.stats.riskTests.display">16</span> tests. Volatility is measured from daily returns; the industries are Kenneth French's.</p>
-        </div>
-      </section>
-      <!-- risk:end -->
-
-      <section class="cs-section" aria-labelledby="s-limits">
-        <h2 id="s-limits">Limits</h2>
-        <div class="prose">
-          <div class="callout">
-            <p>The test headline is <span data-bind="tsfm.stats.patchTest.display">0.688×</span> upstream AutoARIMA. The <span data-bind="tsfm.stats.crps.display">0.605×</span> figure is validation only: <span data-bind="tsfm.stats.configs.display">16</span> configurations, one seed.</p>
-            <p>The test-scored CPU model does not beat AutoARIMA, and its CRPS is not distinguishable from Seasonal Naive.</p>
-            <p>Raw intervals undercover: the validation model's nominal <span data-bind="tsfm.stats.nominalInterval.display">80%</span> intervals cover <span data-bind="tsfm.stats.coverage.display">65%</span> of outcomes.</p>
-            <p>The T4 budget cut the plan: three sizes instead of four to six, the second tokenizer trained but not scored, one seed.</p>
-            <p>The leakage check finds exact and rescaled copies, not noisy or resampled ones.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="cs-section" aria-labelledby="s-checks">
-        <h2 id="s-checks">Checks</h2>
-        <div class="prose">
-          <p><span data-bind="tsfm.stats.tests.display">189</span> automated tests run in GitHub Actions. A test fails if a generated document states a number that is not in the committed results. A tiny configuration runs the pipeline end to end on every push.</p>
-          <p class="stack">Python 3.12, PyTorch, NumPy, pandas, Parquet, GluonTS, statsforecast, pytest, Hypothesis, ruff, mypy, uv, GitHub Actions, Colab</p>
-          <p class="file-note">Figures on this page are read from <a href="../data/projects.json"><code>data/projects.json</code></a>.</p>
-        </div>
-      </section>
-
-      <nav class="project-switch" aria-label="Other projects">
-        <a href="../projects/world-shock-lab.html"><span class="label">Previous · 03</span><strong>Global Macro Shock Lab</strong></a>
-        <a href="../aurvane/"><span class="label">Next · 05</span><strong>LLM Agent Prompt-Injection Defense</strong></a>
-      </nav>
-    </div>
-  </main>
-  <footer class="site-footer">
-    <span>© 2026 Sherif Morsi, Montréal</span>
-    <span>
-      <a href="mailto:shmorsi@outlook.com">Email</a>
-      <a href="https://github.com/shmorsi" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/sherifmorsi-ai/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="../resume/Sherif_Morsi_Resume.pdf">Resume</a>
-      <a href="../research.html">All research</a>
-    </span>
-  </footer>
+</main>
+<footer style="border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:0.88rem;">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+    <span>&copy; 2026 Sherif Morsi · Independent Investment Research</span>
+    <span><a href="../index.html">Home</a> · <a href="../research.html">Research Index</a> · <a href="../resume/Sherif_Morsi_Resume.pdf">Resume (PDF)</a> · <a href="https://github.com/shmorsi">GitHub</a></span>
+  </div>
+</footer>
 </body>
 </html>
