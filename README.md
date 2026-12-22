@@ -10,7 +10,7 @@ Portfolio and research index for **Sherif Morsi**, an investment researcher with
 - `research.html` — Complete research index linking every PDF report, interactive application, and GitHub repository.
 - `research/` — Hosted copies of all institutional PDF research notes, synchronized directly with their source repositories:
   - `research/macro-paper/AI_Robotics_Productivity_Neutral_Rate.pdf`
-  - `research/egypt/Egypt_Sovereign_Geopolitical_Risk_Report.pdf`
+  - `research/canada-downturn/US_Equity_Downturn_Canada_Transmission_Report.pdf`
   - `research/pension-saa/Canadian_Pension_SAA_IC_Memo.pdf`
   - `research/rates/North_American_Rates_Credit_Research_Note.pdf`
   - `research/debt-cycles/Big_Debt_Cycles_and_Macro_Letters.pdf`

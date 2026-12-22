@@ -17,7 +17,7 @@ This file lists the source repositories behind https://shmorsi.github.io/ and wh
 | `rbc-equity-research-report` | Equity research initiation on Royal Bank of Canada (10-page report) | `/research/rbc/` and the report PDF |
 | `smartsheet-lbo-ic-memo` | Leveraged-buyout IC memo on Blackstone and Vista's US$8.4B take-private of Smartsheet | `/research/smartsheet-lbo/` PDF |
 | `software-investing-servicenow` | Software investing and strategic assessment of ServiceNow | `/research/servicenow/` PDF |
-| `sovereign-geopolitical-risk-egypt` | Sovereign and geopolitical risk report on Egypt | `/research/egypt/` PDF |
+| `global-macro-research/tree/main/us-equity-downturn-canada` | Sovereign and geopolitical risk report on Egypt | `/research/egypt/` PDF |
 | `time-series-foundation-model` | Probabilistic time-series forecasting from scratch | `/projects/tsfm.html` |
 | `shmorsi` | GitHub profile README | https://github.com/shmorsi |
 

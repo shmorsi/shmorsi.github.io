@@ -14,7 +14,7 @@ REQUIRED_FILES = [
     "research/rbc/RBC_Initiation_Sherif_Morsi.pdf",
     "research/macro-paper/AI_Robotics_Productivity_Neutral_Rate.pdf",
     "research/rates/North_American_Rates_Credit_Research_Note.pdf",
-    "research/egypt/Egypt_Sovereign_Geopolitical_Risk_Report.pdf",
+    "research/canada-downturn/US_Equity_Downturn_Canada_Transmission_Report.pdf",
     "research/pension-saa/Canadian_Pension_SAA_IC_Memo.pdf",
     "research/debt-cycles/Big_Debt_Cycles_and_Macro_Letters.pdf",
     "research/servicenow/ServiceNow_Software_Investing_Initiation.pdf",
